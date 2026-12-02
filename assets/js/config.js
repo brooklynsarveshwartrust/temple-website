@@ -1,0 +1,174 @@
+/* =========================================================================
+   SITE CONFIG — the ONE file to edit for day-to-day content.
+   No coding knowledge needed: change the text between quotes, save, upload.
+
+   Text that appears in 3 languages is written as { en: "...", hi: "...", mr: "..." }.
+   If you leave hi / mr empty, the English text is shown instead.
+   ========================================================================= */
+
+window.SITE = {
+
+  /* ---------- Basic details ---------- */
+  name: { en: "Brooklyn Sarveshwar Shivalay", hi: "ब्रुकलिन सर्वेश्वर शिवालय", mr: "ब्रुकलिन सर्वेश्वर शिवालय" },
+  trust: { en: "Brooklyn Sarveshwar Charitable Trust", hi: "ब्रुकलिन सर्वेश्वर चैरिटेबल ट्रस्ट", mr: "ब्रुकलिन सर्वेश्वर चॅरिटेबल ट्रस्ट" },
+  address: {
+    en: "Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105, Maharashtra",
+    hi: "ब्रुकलिन सोसाइटी, प्राइड वर्ल्ड सिटी, चर्होली बुद्रुक, पुणे – 412105, महाराष्ट्र",
+    mr: "ब्रुकलिन सोसायटी, प्राइड वर्ल्ड सिटी, चऱ्होली बुद्रुक, पुणे – ४१२१०५, महाराष्ट्र"
+  },
+  email: "admin@sarveshwarshivalaybrooklyn.org",
+  // Phone / WhatsApp: digits only with country code, e.g. "919876543210". Leave "" to hide.
+  phone: "",
+  whatsapp: "",
+  // Google Maps search text used for the map and the "Directions" button.
+  mapQuery: "Brooklyn Society, Pride World City, Charholi Budruk, Pune 412105",
+
+  /* ---------- Social links (leave "" to hide an icon) ---------- */
+  social: {
+    youtube: "",      // e.g. "https://www.youtube.com/@yourchannel"
+    instagram: "",
+    facebook: "",
+    whatsappChannel: ""
+  },
+
+  /* ---------- Darshan & Aarti timings (24-hour "HH:MM", India time) ----------
+     Used by the home page "Open now / Closed" badge and the timings page. */
+  sessions: [
+    { id: "morning", icon: "🌅", name: { en: "Morning Darshan", hi: "प्रातः दर्शन", mr: "सकाळचे दर्शन" }, open: "06:00", close: "13:00", aarti: "07:00",
+      aartiName: { en: "Kakad / Morning Aarti", hi: "प्रातः आरती", mr: "काकड / सकाळची आरती" } },
+    { id: "evening", icon: "🪔", name: { en: "Evening Darshan", hi: "सायं दर्शन", mr: "संध्याकाळचे दर्शन" }, open: "16:00", close: "21:00", aarti: "19:30",
+      aartiName: { en: "Sandhya Maha Aarti", hi: "संध्या महाआरती", mr: "सायं महाआरती" } }
+  ],
+
+  /* ---------- Weekly observances (0 = Sunday … 6 = Saturday) ---------- */
+  week: [
+    { icon: "☀️", text: { en: "Surya Namaskar & family darshan", hi: "सूर्य नमस्कार व परिवार दर्शन", mr: "सूर्यनमस्कार व कौटुंबिक दर्शन" } },
+    { icon: "🔱", text: { en: "Somvar Jalabhishek & Bilva Patra to Mahadev", hi: "सोमवार जलाभिषेक व बिल्वपत्र अर्पण", mr: "सोमवार जलाभिषेक व बेलपत्र अर्पण" } },
+    { icon: "🕉️", text: { en: "Ganpati & Kartikeya Puja; Hanuman Chalisa", hi: "गणपति व कार्तिकेय पूजा; हनुमान चालीसा", mr: "गणपती व कार्तिकेय पूजा; हनुमान चालीसा" } },
+    { icon: "📿", text: { en: "Vitthal & Guru Smaran", hi: "विट्ठल व गुरु स्मरण", mr: "विठ्ठल व गुरु स्मरण" } },
+    { icon: "🙏", text: { en: "Guru Vandana; Datta Bhajan", hi: "गुरु वंदना; दत्त भजन", mr: "गुरुवंदना; दत्त भजन" } },
+    { icon: "🦁", text: { en: "Maa Durga Aarti & Kumkum Archana", hi: "माँ दुर्गा आरती व कुमकुम अर्चना", mr: "दुर्गा माता आरती व कुंकुमार्चन" } },
+    { icon: "🚩", text: { en: "Hanuman Chalisa · Sundarkand on last Saturday", hi: "हनुमान चालीसा · अंतिम शनिवार सुंदरकांड", mr: "हनुमान चालीसा · शेवटच्या शनिवारी सुंदरकांड" } }
+  ],
+
+  /* ---------- Monthly Sundarkand (date is calculated automatically) ---------- */
+  sundarkand: {
+    startTime: "17:30",
+    endTime: "20:30",
+    program: [
+      { time: "17:30", text: { en: "Sankalp & Hanuman Chalisa", hi: "संकल्प व हनुमान चालीसा", mr: "संकल्प व हनुमान चालीसा" } },
+      { time: "18:00", text: { en: "Sampoorna Sundarkand Path", hi: "संपूर्ण सुंदरकांड पाठ", mr: "संपूर्ण सुंदरकांड पाठ" } },
+      { time: "19:45", text: { en: "Maha Aarti", hi: "महाआरती", mr: "महाआरती" } },
+      { time: "20:00", text: { en: "Mahaprasad for all", hi: "सभी के लिए महाप्रसाद", mr: "सर्वांसाठी महाप्रसाद" } }
+    ]
+  },
+
+  /* ---------- Festivals & special events ----------
+     date: "YYYY-MM-DD", time: "HH:MM" (optional).
+     ⚠ Festival dates follow the Hindu calendar and change every year.
+       PLEASE CONFIRM each date with the temple Guruji / a Maharashtra panchang before publishing.
+     Past events are hidden automatically. */
+  festivals: [
+    { date: "2026-12-23", time: "18:00", icon: "🙏", name: { en: "Shri Datta Jayanti", hi: "श्री दत्त जयंती", mr: "श्री दत्त जयंती" },
+      desc: { en: "Evening bhajan, Datta Janma kirtan & prasad", hi: "सायं भजन, दत्त जन्म कीर्तन व प्रसाद", mr: "सायं भजन, दत्त जन्म कीर्तन व प्रसाद" } },
+    { date: "2027-01-14", time: "07:00", icon: "🪁", name: { en: "Makar Sankranti", hi: "मकर संक्रांति", mr: "मकर संक्रांत" },
+      desc: { en: "Til-gul distribution & Haldi-Kumkum", hi: "तिल-गुड़ वितरण व हल्दी-कुमकुम", mr: "तिळगूळ वाटप व हळदी-कुंकू" } },
+    { date: "2027-03-06", time: "06:00", icon: "🔱", featured: true, name: { en: "Maha Shivaratri", hi: "महाशिवरात्रि", mr: "महाशिवरात्री" },
+      desc: { en: "Day-long Rudrabhishek, special Shringar, Bhajan Sandhya & four prahar night puja", hi: "दिनभर रुद्राभिषेक, विशेष श्रृंगार, भजन संध्या व चार प्रहर रात्रि पूजा", mr: "दिवसभर रुद्राभिषेक, विशेष शृंगार, भजन संध्या व चार प्रहर रात्रीपूजा" } },
+    { date: "2027-03-21", time: "19:00", icon: "🔥", name: { en: "Holika Dahan", hi: "होलिका दहन", mr: "होळी पूजन" },
+      desc: { en: "Community Holika puja in the society", hi: "सोसाइटी में सामूहिक होलिका पूजन", mr: "सोसायटीत सामूहिक होळी पूजन" } },
+    { date: "2027-04-07", time: "07:00", icon: "🚩", name: { en: "Gudi Padwa · Chaitra Navratri begins", hi: "गुड़ी पड़वा · चैत्र नवरात्रि आरंभ", mr: "गुढीपाडवा · चैत्र नवरात्रारंभ" },
+      desc: { en: "Gudi pujan, Panchang shravan & Navratri ghatasthapana", hi: "गुड़ी पूजन, पंचांग श्रवण व घटस्थापना", mr: "गुढी पूजन, पंचांग श्रवण व घटस्थापना" } },
+    { date: "2027-04-15", time: "12:00", icon: "🏹", name: { en: "Shri Ram Navami", hi: "श्री राम नवमी", mr: "श्रीराम नवमी" },
+      desc: { en: "Ram Janmotsav at noon, palna & prasad", hi: "दोपहर राम जन्मोत्सव, पालना व प्रसाद", mr: "दुपारी रामजन्मोत्सव, पाळणा व प्रसाद" } },
+    { date: "2027-04-21", time: "06:00", icon: "🚩", featured: true, name: { en: "Shri Hanuman Jayanti", hi: "श्री हनुमान जयंती", mr: "श्री हनुमान जयंती" },
+      desc: { en: "Sunrise Janmotsav puja, Sampoorna Sundarkand, Maha Aarti & Bhandara", hi: "सूर्योदय जन्मोत्सव पूजा, संपूर्ण सुंदरकांड, महाआरती व भंडारा", mr: "सूर्योदयी जन्मोत्सव पूजा, संपूर्ण सुंदरकांड, महाआरती व भंडारा" } },
+    { date: "2027-09-04", time: "10:00", icon: "🐘", featured: true, name: { en: "Ganesh Chaturthi", hi: "गणेश चतुर्थी", mr: "श्री गणेश चतुर्थी" },
+      desc: { en: "Community Ganpati Sthapana, daily aarti & cultural evenings", hi: "सामूहिक गणपति स्थापना, नित्य आरती व सांस्कृतिक संध्या", mr: "सार्वजनिक गणपती स्थापना, रोजची आरती व सांस्कृतिक कार्यक्रम" } },
+    { date: "2027-09-30", time: "08:00", icon: "🦁", featured: true, name: { en: "Sharad Navratri begins", hi: "शारदीय नवरात्रि आरंभ", mr: "शारदीय नवरात्रारंभ" },
+      desc: { en: "Ghatasthapana, nine-day Devi puja, Ashtami Havan & Kanya Pujan", hi: "घटस्थापना, नौ दिन देवी पूजा, अष्टमी हवन व कन्या पूजन", mr: "घटस्थापना, नऊ दिवस देवी पूजा, अष्टमी होम व कन्या पूजन" } },
+    { date: "2027-10-09", time: "18:00", icon: "🏹", name: { en: "Dussehra", hi: "दशहरा", mr: "दसरा" },
+      desc: { en: "Shami & Apta puja, Seemollanghan", hi: "शमी व आपटा पूजन, सीमोल्लंघन", mr: "शमी व आपट्याची पूजा, सीमोल्लंघन" } },
+    { date: "2027-10-29", time: "19:00", icon: "🪔", featured: true, name: { en: "Diwali · Lakshmi Pujan", hi: "दीपावली · लक्ष्मी पूजन", mr: "दिवाळी · लक्ष्मीपूजन" },
+      desc: { en: "Deepotsav — 1,008 diyas around the Shivalay", hi: "दीपोत्सव — शिवालय में 1,008 दीप", mr: "दीपोत्सव — शिवालयाभोवती १,००८ दिवे" } }
+  ],
+
+  /* ---------- Announcements (scrolling ticker on every page) ---------- */
+  announcements: [
+    { text: { en: "🚩 Monthly Shri Hanuman Ji Sundarkand Path — {sundarkand} · 5:30 PM onwards, followed by Maha Aarti & Mahaprasad 🙏",
+              hi: "🚩 मासिक श्री हनुमान जी सुंदरकांड पाठ — {sundarkand} · सायं 5:30 से, तत्पश्चात महाआरती व महाप्रसाद 🙏",
+              mr: "🚩 मासिक श्री हनुमान सुंदरकांड पाठ — {sundarkand} · सायं ५:३० पासून, त्यानंतर महाआरती व महाप्रसाद 🙏" } },
+    { text: { en: "🌸 Seva Samiti registrations are open for Brooklyn Society residents", hi: "🌸 ब्रुकलिन सोसाइटी निवासियों के लिए सेवा समिति पंजीकरण शुरू", mr: "🌸 ब्रुकलिन सोसायटीतील रहिवाशांसाठी सेवा समिती नोंदणी सुरू" }, link: "seva.html" },
+    { text: { en: "🔔 Sponsor Sundarkand Prasad or floral Shringar for your family's special day", hi: "🔔 अपने परिवार के विशेष दिन पर सुंदरकांड प्रसाद या पुष्प श्रृंगार प्रायोजित करें", mr: "🔔 आपल्या कुटुंबाच्या खास दिवशी सुंदरकांड प्रसाद किंवा पुष्प शृंगार प्रायोजित करा" }, link: "seva.html#opportunities" }
+  ],
+
+  /* ---------- Google Drive photo albums ----------
+     Paste a shared Drive folder link ("Anyone with the link can view"). Leave url "" to hide. */
+  albums: [
+    { icon: "🌸", url: "https://drive.google.com/drive/folders/14iEEKV5R4OUpKdEFKMV7LgLl29nm6s8_?usp=sharing",
+      name: { en: "Daily Shringar Archive", hi: "दैनिक श्रृंगार संग्रह", mr: "दैनंदिन शृंगार संग्रह" },
+      desc: { en: "Every day's darshan photo", hi: "प्रतिदिन के दर्शन चित्र", mr: "रोजच्या दर्शनाचे फोटो" } },
+    { icon: "🎉", url: "", name: { en: "Festival Albums", hi: "उत्सव एल्बम", mr: "उत्सव अल्बम" },
+      desc: { en: "Shivaratri, Ganeshotsav, Navratri…", hi: "शिवरात्रि, गणेशोत्सव, नवरात्रि…", mr: "शिवरात्री, गणेशोत्सव, नवरात्र…" } },
+    { icon: "🚩", url: "", name: { en: "Sundarkand Gatherings", hi: "सुंदरकांड सत्संग", mr: "सुंदरकांड सत्संग" },
+      desc: { en: "Monthly path photos", hi: "मासिक पाठ के चित्र", mr: "मासिक पाठाचे फोटो" } },
+    { icon: "🧱", url: "", name: { en: "Construction & Pran Pratishtha", hi: "निर्माण व प्राण प्रतिष्ठा", mr: "बांधकाम व प्राणप्रतिष्ठा" },
+      desc: { en: "How our Shivalay was built", hi: "हमारा शिवालय कैसे बना", mr: "आपले शिवालय कसे उभे राहिले" } }
+  ],
+
+  /* ---------- Gallery photos (files in /images). cat = temple | shringar | festival | community ---------- */
+  gallery: [
+    { src: "images/gallery-temple-1.jpg", cat: "temple", caption: { en: "The Shikhar at sunrise", hi: "सूर्योदय में शिखर", mr: "सूर्योदयातील शिखर" } },
+    { src: "images/gallery-shringar-1.jpg", cat: "shringar", caption: { en: "Shravan Somvar Shringar", hi: "श्रावण सोमवार श्रृंगार", mr: "श्रावण सोमवार शृंगार" } },
+    { src: "images/gallery-festival-1.jpg", cat: "festival", caption: { en: "Maha Shivaratri", hi: "महाशिवरात्रि", mr: "महाशिवरात्री" } },
+    { src: "images/gallery-community-1.jpg", cat: "community", caption: { en: "Monthly Sundarkand Path", hi: "मासिक सुंदरकांड पाठ", mr: "मासिक सुंदरकांड पाठ" } },
+    { src: "images/gallery-temple-2.jpg", cat: "temple", caption: { en: "The Mandap", hi: "मंडप", mr: "मंडप" } },
+    { src: "images/gallery-shringar-2.jpg", cat: "shringar", caption: { en: "Pradosh Shringar", hi: "प्रदोष श्रृंगार", mr: "प्रदोष शृंगार" } },
+    { src: "images/gallery-festival-2.jpg", cat: "festival", caption: { en: "Ganeshotsav", hi: "गणेशोत्सव", mr: "गणेशोत्सव" } },
+    { src: "images/gallery-community-2.jpg", cat: "community", caption: { en: "Mahaprasad seva", hi: "महाप्रसाद सेवा", mr: "महाप्रसाद सेवा" } },
+    { src: "images/gallery-temple-3.jpg", cat: "temple", caption: { en: "Temple entrance", hi: "मंदिर प्रवेश द्वार", mr: "मंदिराचे प्रवेशद्वार" } },
+    { src: "images/gallery-shringar-3.jpg", cat: "shringar", caption: { en: "Festival Shringar", hi: "उत्सव श्रृंगार", mr: "उत्सव शृंगार" } },
+    { src: "images/gallery-festival-3.jpg", cat: "festival", caption: { en: "Navratri Garba", hi: "नवरात्रि गरबा", mr: "नवरात्र गरबा" } },
+    { src: "images/gallery-community-3.jpg", cat: "community", caption: { en: "Bhajan Sandhya", hi: "भजन संध्या", mr: "भजन संध्या" } }
+  ],
+
+  /* ---------- Videos ----------
+     Paste only the YouTube video ID — the part after "v=" in the link.
+     Example: https://www.youtube.com/watch?v=dQw4w9WgXcQ  →  id: "dQw4w9WgXcQ"
+     Leave id "" to show a "coming soon" tile. The first video is the featured one. */
+  videos: [
+    { id: "", title: { en: "Shri Hanuman Ji Sundarkand Path & Maha Aarti", hi: "श्री हनुमान जी सुंदरकांड पाठ व महाआरती", mr: "श्री हनुमान सुंदरकांड पाठ व महाआरती" },
+      desc: { en: "Recorded live at the Shivalay", hi: "शिवालय में सीधा रिकॉर्ड", mr: "शिवालयात थेट चित्रित" } },
+    { id: "", title: { en: "Shri Sarveshwar Mahadev Rudrabhishek", hi: "श्री सर्वेश्वर महादेव रुद्राभिषेक", mr: "श्री सर्वेश्वर महादेव रुद्राभिषेक" },
+      desc: { en: "Somvar Abhishek & Vedic chanting", hi: "सोमवार अभिषेक व वैदिक मंत्रोच्चार", mr: "सोमवार अभिषेक व वेदमंत्र पठण" } },
+    { id: "", title: { en: "Pran Pratishtha Mahotsav", hi: "प्राण प्रतिष्ठा महोत्सव", mr: "प्राणप्रतिष्ठा महोत्सव" },
+      desc: { en: "The day our deities were consecrated", hi: "जिस दिन देव प्रतिष्ठित हुए", mr: "देवतांच्या प्रतिष्ठापनेचा दिवस" } },
+    { id: "", title: { en: "Bhajan Sandhya", hi: "भजन संध्या", mr: "भजन संध्या" },
+      desc: { en: "Community bhajans on festival evenings", hi: "उत्सव संध्या पर सामूहिक भजन", mr: "उत्सवाच्या संध्याकाळी सामूहिक भजन" } }
+  ],
+  // Optional: a live-stream link (YouTube Live, Instagram Live…). Leave "" to hide the live banner.
+  liveUrl: "",
+
+  /* ---------- Donations ---------- */
+  donation: {
+    // UPI ID such as "brooklyntrust@sbi". Leave "" while the bank account is being opened.
+    upiId: "",
+    upiName: "Brooklyn Sarveshwar Charitable Trust",
+    bank: {
+      accountName: "Brooklyn Sarveshwar Charitable Trust",
+      bankName: "",      // e.g. "State Bank of India"
+      accountNumber: "",
+      ifsc: "",
+      branch: "Charholi, Pune"
+    },
+    // Set to true once the trust has 80G approval, to show the tax-benefit note.
+    has80G: false
+  },
+
+  /* ---------- Seva Samiti registration ----------
+     The Trust's Google Form (its answers are saved in the Form's linked Google Sheet).
+     Paste the form's normal link ending in /viewform. */
+  seva: {
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScCHWekrAeb97YitKpHxojbgT7mi2muznLiE99AbiCaRpiWag/viewform"
+  }
+};
