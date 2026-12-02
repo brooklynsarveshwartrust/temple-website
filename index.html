@@ -1,174 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | Brooklyn Sarveshwar Shivalay, Pune</title>
-  <style>
-    :root { --maroon: #7a0000; --maroon-dark: #4d0000; --saffron: #e65100; --gold: #d4af37; --cream: #fdf8f2; --text-dark: #2c1e16; --text-muted: #5c493e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-    .mantra-bar { background: var(--maroon-dark); color: #ffd54f; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--maroon), #991f00); color: #fff; padding: 16px 24px; border-bottom: 3px solid var(--gold); }
-    .nav-container { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-family: Georgia, serif; font-size: 22px; color: #fff; white-space: nowrap; }
-    .brand p { font-size: 11px; color: #ffe0b2; white-space: nowrap; }
-    nav { display: flex; flex-wrap: nowrap; gap: 5px; }
-    nav a { text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-    nav a:hover, nav a.active { background: var(--saffron); border-color: var(--gold); }
-    .ticker-wrap { background: linear-gradient(90deg, #b32400, #e65100, #b32400); color: #fff; padding: 10px 0; border-bottom: 2px solid var(--gold); font-weight: bold; font-size: 15px; }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
-    .section-title { font-family: Georgia, serif; color: var(--maroon); font-size: 28px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 20px; }
-    .photo-placeholder { background: linear-gradient(145deg, #fff6eb, #f7e4cc); border: 2px dashed #c86d1f; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--maroon); }
-    .photo-placeholder .icon { font-size: 36px; margin-bottom: 8px; }
-    .photo-placeholder span { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-    .hero-photo { height: 320px; width: 100%; margin-bottom: 24px; }
-    .shiv-main-photo { height: 360px; width: 100%; }
-    .collage-thumb { height: 170px; width: 100%; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin-bottom: 28px; }
-    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
-    .five-col { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
-    .card { background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--maroon); }
-    .card h3 { color: var(--maroon); font-family: Georgia, serif; margin-bottom: 10px; font-size: 20px; }
-    .btn { display: inline-block; background: var(--maroon); color: #fff; padding: 11px 22px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 12px; }
-    .btn:hover { background: var(--saffron); }
-    footer { background: var(--maroon-dark); color: #f5e6d3; text-align: center; padding: 24px 16px; margin-top: 48px; border-top: 3px solid var(--gold); font-size: 14px; }
-    @media (max-width: 850px) { .two-col, .three-col { grid-template-columns: 1fr; } .five-col { grid-template-columns: repeat(2, 1fr); } }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brooklyn Sarveshwar Shivalay | Shiv Mandir, Pride World City, Charholi, Pune</title>
+  <meta name="description" content="Brooklyn Sarveshwar Shivalay — the Shiv Mandir of Brooklyn Society, Pride World City, Charholi, Pune. Daily darshan, aarti timings, monthly Sundarkand, festivals, Seva Samiti and donations.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="canonical" href="https://www.sarveshwarshivalaybrooklyn.org/">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brooklyn Sarveshwar Shivalay, Pune">
+  <meta property="og:description" content="Daily darshan, aarti, monthly Sundarkand and festivals at the Shivalay of Brooklyn Society, Pride World City, Charholi.">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HinduTemple",
+    "name": "Brooklyn Sarveshwar Shivalay",
+    "url": "https://www.sarveshwarshivalaybrooklyn.org/",
+    "image": "https://www.sarveshwarshivalaybrooklyn.org/images/temple-hero.jpg",
+    "email": "admin@sarveshwarshivalaybrooklyn.org",
+    "address": { "@type": "PostalAddress", "streetAddress": "Brooklyn Society, Pride World City, Charholi Budruk", "addressLocality": "Pune", "postalCode": "412105", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "06:00", "closes": "13:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "16:00", "closes": "21:00" }
+    ]
+  }
+  </script>
 </head>
-<body>
-  <div class="mantra-bar">|| ॐ नमः शिवाय || श्री गणेशाय नमः || जय श्री राम ||</div>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>Brooklyn Sarveshwar Shivalay</h1>
-        <p>Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-      </div>
-      <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="history.html">Temple History</a>
-        <a href="deities.html">Deities</a>
-        <a href="timings.html">Timings &amp; Festivals</a>
-        <a href="videos.html">Videos</a>
-        <a href="seva.html">Seva Samiti</a>
-        <a href="contact.html">Donations &amp; Contact</a>
-      </nav>
-    </div>
-  </header>
+<body data-page="home">
+<main id="main">
 
-  <div class="ticker-wrap">
-    <marquee behavior="scroll" direction="left" scrollamount="5">
-      🚩 || जय श्री राम || Next Shri Hanuman Ji Sundarkand Path: <span id="tickerSundarkandDate">Last Saturday of This Month</span> (Last Saturday of Every Month) | Venue: Brooklyn Sarveshwar Shivalay, Pride World City, Charholi | Followed by Maha Aarti &amp; Mahaprasad 🙏
-    </marquee>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__bg"><img src="images/temple-hero.jpg" alt="" fetchpriority="high"></div>
+    <div class="container hero__content">
+      <p class="hero__mantra" lang="sa">॥ हर हर महादेव ॥</p>
+      <h1 data-i18n="home.h1">Brooklyn Sarveshwar Shivalay</h1>
+      <p class="hero__lead" data-i18n="home.lead">The spiritual heart of Brooklyn Society, Pride World City — a sacred home for daily worship, Vedic tradition and community seva.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="#darshan" data-i18n="home.ctaDarshan">🌸 Today's Darshan</a>
+        <a class="btn btn--light" href="timings.html" data-i18n="home.ctaVisit">Plan Your Visit</a>
+      </div>
+      <div class="hero__status">
+        <span class="status-pill" data-status></span>
+        <span class="status-pill" id="next-aarti"></span>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#info" aria-label="Scroll down">⌄</a>
+  </section>
+
+  <!-- ============ QUICK INFO ============ -->
+  <div class="container info-strip" id="info">
+    <div class="grid grid-4">
+      <div class="info-tile reveal"><span class="info-tile__icon" aria-hidden="true">🕰️</span><div><h3 data-i18n="info.darshan">Darshan Hours</h3><p id="info-darshan"></p></div></div>
+      <div class="info-tile reveal reveal-d1"><span class="info-tile__icon" aria-hidden="true">🪔</span><div><h3 data-i18n="info.aarti">Daily Aarti</h3><p id="info-aarti"></p></div></div>
+      <div class="info-tile reveal reveal-d2"><span class="info-tile__icon" aria-hidden="true">🚩</span><div><h3 data-i18n="info.sundarkand">Next Sundarkand</h3><p id="info-sundarkand"></p></div></div>
+      <div class="info-tile reveal reveal-d3"><span class="info-tile__icon" aria-hidden="true">📍</span><div><h3 data-i18n="info.location">Find Us</h3><p><span data-i18n="info.locationText">Inside Brooklyn Society, Pride World City, Charholi</span><br><a data-directions href="#" data-i18n="cta.directionsArrow">Get directions →</a></p></div></div>
+    </div>
   </div>
 
-  <main>
-    <!-- 1. TOP HERO BANNER -->
-    <div class="photo-placeholder hero-photo">
-      <div class="icon">🛕 📸</div>
-      <strong>[DSLR Photo Placeholder: Wide View of Whole Brooklyn Sarveshwar Shivalay]</strong>
-      <span>Replace with high-resolution landscape photo of the complete temple</span>
+  <!-- ============ AAJ KA SHRINGAR ============ -->
+  <section class="section" id="darshan">
+    <div class="container shringar">
+      <div class="shringar__img reveal">
+        <div class="frame"><img src="images/aaj-ka-shringar.jpg" alt="Aaj Ka Shringar — today's darshan of Shri Sarveshwar Mahadev" data-i18n-alt="shringar.alt"></div>
+        <span class="shringar__badge" data-i18n="shringar.badge">✨ Today</span>
+      </div>
+      <div class="reveal reveal-d1">
+        <span class="eyebrow" data-i18n="shringar.eyebrow">Daily Darshan</span>
+        <h2 data-i18n="shringar.title">Aaj Ka Shringar</h2>
+        <p class="date-chip">📅 <span id="today-date"></span></p>
+        <p data-i18n="shringar.p1">Every morning, Shri Sarveshwar Mahadev is lovingly adorned with fresh flowers, bilva patra, chandan and vastra. Take today's darshan from wherever you are, and carry His blessings through your day.</p>
+        <p class="muted" data-i18n="shringar.p2">The photo is updated daily after the morning aarti.</p>
+        <div class="btn-row mt-3">
+          <a class="btn" id="shringar-archive" href="#" target="_blank" rel="noopener" data-i18n="shringar.archive">Past Shringar Archive ↗</a>
+          <a class="btn btn--ghost" href="gallery.html" data-i18n="shringar.gallery">Photo Gallery</a>
+        </div>
+      </div>
     </div>
+  </section>
 
-        <!-- 2. AAJ KA SHRINGAR (DAILY DARSHAN) -->
-    <div class="card" style="margin-bottom: 28px; border-top-color: var(--saffron); text-align: center;">
-      <h2 class="section-title" style="margin-bottom: 8px;">🌸 Aaj Ka Shringar — Daily Darshan</h2>
-      <p id="aajKaDate" style="font-weight: bold; color: var(--saffron); margin-bottom: 16px; font-size: 16px;"></p>
+  <!-- ============ WELCOME ============ -->
+  <section class="section section--sand section--mandala">
+    <div class="container split">
+      <div class="arch-wrap reveal" style="max-width: 460px; margin-inline: auto; width: 100%;">
+        <div class="arch"><img src="images/shiv-sarveshwar.jpg" alt="Shri Sarveshwar Mahadev in the Garbhagriha" loading="lazy"></div>
+      </div>
+      <div class="reveal reveal-d1">
+        <span class="eyebrow" data-i18n="welcome.eyebrow">Welcome · स्वागत</span>
+        <h2 data-i18n="welcome.title">A Shivalay built by devotion, for every family</h2>
+        <div class="ornament" style="justify-content:flex-start"><span>❖</span></div>
+        <p class="mt-2" data-i18n="welcome.p1">Brooklyn Sarveshwar Shivalay was envisioned by the residents of Brooklyn Society and raised with their own contributions and seva. Today it is the place where our community begins its mornings, gathers in the evenings, and celebrates every festival together.</p>
+        <p data-i18n="welcome.p2">Managed by the Brooklyn Sarveshwar Charitable Trust, the Shivalay keeps alive daily puja, Vedic rituals and seva — open to every devotee who walks in.</p>
+        <div class="btn-row mt-3">
+          <a class="btn" href="history.html" data-i18n="welcome.cta1">Our Story</a>
+          <a class="btn btn--ghost" href="deities.html" data-i18n="welcome.cta2">Meet the Deities</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <img
-        src="images/aaj-ka-shringar.jpg"
-        alt="Aaj Ka Shringar — Daily Darshan"
-        style="max-width: 100%; max-height: 440px; border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.12);"
-      />
+  <!-- ============ DEITIES ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="deities.eyebrow">Sacred Presence</span>
+        <h2 data-i18n="deities.title">Deities of Our Shivalay</h2>
+        <div class="ornament"><span>🔱</span></div>
+        <p data-i18n="deities.lead">Shiv–Parvati in the Garbhagriha, with Ganpati Bappa, Kartikeya Swami, Maa Durga and Hanuman Ji in the outer sanctum.</p>
+      </div>
+      <div class="deity-grid">
+        <a class="deity-card reveal" href="deities.html#shiv"><div class="arch"><img src="images/shiv-sarveshwar.jpg" alt="" loading="lazy"></div><h3 data-i18n="d.shiv">Shri Sarveshwar Mahadev</h3><p data-i18n="d.garbha">Garbhagriha</p></a>
+        <a class="deity-card reveal reveal-d1" href="deities.html#parvati"><div class="arch"><img src="images/parvati.jpg" alt="" loading="lazy"></div><h3 data-i18n="d.parvati">Mata Parvati</h3><p data-i18n="d.garbha">Garbhagriha</p></a>
+        <a class="deity-card reveal reveal-d2" href="deities.html#ganpati"><div class="arch"><img src="images/ganpati.jpg" alt="" loading="lazy"></div><h3 data-i18n="d.ganpati">Shri Ganpati Bappa</h3><p data-i18n="d.outer">Outer Sanctum</p></a>
+        <a class="deity-card reveal" href="deities.html#kartikeya"><div class="arch"><img src="images/kartikeya.jpg" alt="" loading="lazy"></div><h3 data-i18n="d.kartikeya">Shri Kartikeya Swami</h3><p data-i18n="d.outer">Outer Sanctum</p></a>
+        <a class="deity-card reveal reveal-d1" href="deities.html#durga"><div class="arch"><img src="images/durga.jpg" alt="" loading="lazy"></div><h3 data-i18n="d.durga">Maa Durga</h3><p data-i18n="d.outer">Outer Sanctum</p></a>
+        <a class="deity-card reveal reveal-d2" href="deities.html#hanuman"><div class="arch"><img src="images/hanuman.jpg" alt="" loading="lazy"></div><h3 data-i18n="d.hanuman">Shri Hanuman Ji</h3><p data-i18n="d.outer">Outer Sanctum</p></a>
+      </div>
+    </div>
+  </section>
 
-      <div style="margin-top: 14px;">
-        <a href="https://drive.google.com/drive/folders/14iEEKV5R4OUpKdEFKMV7LgLl29nm6s8_?usp=sharing" target="_blank" class="btn">
-          View Past Shringar Archive (Google Drive) →
+  <!-- ============ COUNTDOWN + EVENTS ============ -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="events.eyebrow">Utsav &amp; Satsang</span>
+        <h2 data-i18n="events.title">Upcoming at the Shivalay</h2>
+        <div class="ornament"><span>🪔</span></div>
+      </div>
+      <div class="split" style="align-items: start;">
+        <div class="countdown-card reveal">
+          <span class="eyebrow" data-i18n="cd.eyebrow">Next celebration</span>
+          <h3 data-cd-name></h3>
+          <p class="countdown-card__date" data-cd-date></p>
+          <div class="countdown" id="countdown" aria-live="off"></div>
+          <p data-cd-live hidden class="mt-2"><strong data-i18n="cd.live">🔔 Happening now — come for darshan!</strong></p>
+          <div class="btn-row">
+            <a class="btn btn--gold" data-cd-cal href="#" target="_blank" rel="noopener" data-i18n="cta.addCalIcon">📅 Add to Google Calendar</a>
+          </div>
+        </div>
+        <div>
+          <div class="event-list" id="events" data-limit="4"></div>
+          <div class="mt-3"><a class="btn btn--ghost" href="timings.html#festivals" data-i18n="events.all">All festivals &amp; timings →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHLOKA BAND ============ -->
+  <section class="section section--maroon section--mandala">
+    <div class="container quote reveal">
+      <p class="quote__sa" lang="sa">ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय माऽमृतात् ॥</p>
+      <div class="ornament"><span>❖</span></div>
+      <p class="quote__en" data-i18n="quote.text">We worship the three-eyed Lord, fragrant, who nourishes all beings. May He free us from the bondage of death, as a ripe cucumber is freed from its vine, and lead us to immortality.</p>
+      <p class="small mt-1" style="color: var(--gold-soft);" data-i18n="quote.src">— Maha Mrityunjaya Mantra, Rigveda 7.59.12</p>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORE ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="explore.eyebrow">Explore</span>
+        <h2 data-i18n="explore.title">Stay connected with the Shivalay</h2>
+        <div class="ornament"><span>❖</span></div>
+      </div>
+      <div class="grid grid-3">
+        <a class="card card--hover card--top reveal" href="aarti.html" style="text-decoration:none; color:inherit">
+          <div class="card__icon" aria-hidden="true">📿</div>
+          <h3 data-i18n="explore.aartiT">Aarti &amp; Chalisa</h3>
+          <p class="muted" data-i18n="explore.aartiP">Lyrics for Shiv, Ganesh, Hanuman and Durga aartis and the complete Hanuman Chalisa — sing along during aarti.</p>
+        </a>
+        <a class="card card--hover card--top reveal reveal-d1" href="gallery.html" style="text-decoration:none; color:inherit">
+          <div class="card__icon" aria-hidden="true">📸</div>
+          <h3 data-i18n="explore.galleryT">Photo Gallery</h3>
+          <p class="muted" data-i18n="explore.galleryP">Shringar, festivals, Sundarkand evenings and the Shivalay's architecture.</p>
+        </a>
+        <a class="card card--hover card--top reveal reveal-d2" href="videos.html" style="text-decoration:none; color:inherit">
+          <div class="card__icon" aria-hidden="true">🎬</div>
+          <h3 data-i18n="explore.videosT">Videos &amp; Live</h3>
+          <p class="muted" data-i18n="explore.videosP">Watch Sundarkand Path, Rudrabhishek and festival highlights.</p>
         </a>
       </div>
     </div>
+  </section>
 
-
-    <!-- 3. PRESIDING DEITY & WELCOME MESSAGE -->
-    <div class="two-col card">
-      <div class="photo-placeholder shiv-main-photo">
-        <div class="icon">🔱 📸</div>
-        <strong>[DSLR Photo Placeholder: Shri Sarveshwar Mahadev (Garbhagriha)]</strong>
-        <span>Main Sanctum Presiding Deity Portrait</span>
-      </div>
-      <div>
-        <h2 class="section-title">Welcome to Brooklyn Sarveshwar Shivalay</h2>
-        <p style="margin-bottom: 14px;"><strong>|| हर हर महादेव ||</strong> Welcome to <strong>Brooklyn Sarveshwar Shivalay</strong>, the spiritual heart of <strong>Brooklyn Society, Pride World City, Charholi, Pune</strong>.</p>
-        <p style="margin-bottom: 14px;">Managed by the <strong>Brooklyn Sarveshwar Charitable Trust</strong>, our Shivalay provides a peaceful, sacred space for daily worship, Vedic traditions, and community harmony.</p>
-        <a href="timings.html" class="btn">View Daily Timings &amp; Festivals</a>
-      </div>
-    </div>
-
-    <!-- 4. AT-A-GLANCE SCHEDULE CARDS -->
-    <div class="three-col">
-      <div class="card">
-        <h3>🕰️ Temple Darshan Hours</h3>
-        <p><strong>Morning:</strong> 6:00 AM – 1:00 PM</p>
-        <p><strong>Evening:</strong> 4:00 PM – 9:00 PM</p>
-      </div>
-      <div class="card">
-        <h3>🪔 Daily Aarti Timings</h3>
-        <p><strong>Morning Aarti:</strong> 7:00 AM</p>
-        <p><strong>Sandhya Aarti:</strong> 7:30 PM</p>
-      </div>
-      <div class="card">
-        <h3>🚩 Monthly Sundarkand</h3>
-        <p><strong>When:</strong> Last Saturday of Every Month</p>
-        <p><strong>Next Date:</strong> <span id="cardSundarkandDate">Last Saturday of This Month</span></p>
+  <!-- ============ SEVA / DONATE CTA ============ -->
+  <section class="section section--sand section--mandala">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card card--top reveal">
+          <div class="card__icon" aria-hidden="true">🤝</div>
+          <h3 data-i18n="cta.sevaT">Join the Temple Seva Samiti</h3>
+          <p class="muted" data-i18n="cta.sevaP">Residents of Brooklyn Society can become Seva Samiti members with a monthly seva contribution starting at ₹500, and take part in aarti, prasad, decoration and festival seva.</p>
+          <div class="btn-row mt-2"><a class="btn" href="seva.html" data-i18n="cta.sevaBtn">Register for Seva →</a></div>
+        </div>
+        <div class="card card--top reveal reveal-d1" style="border-top-color: var(--gold);">
+          <div class="card__icon" aria-hidden="true">🪔</div>
+          <h3 data-i18n="cta.donateT">Offer Daan to the Shivalay</h3>
+          <p class="muted" data-i18n="cta.donateP">Your offering supports daily puja, flowers, prasad, festival celebrations and the upkeep of the mandir. Every contribution, big or small, is seva.</p>
+          <div class="btn-row mt-2"><a class="btn btn--gold" href="contact.html#donate" data-i18n="cta.donateBtn">Donate Now</a></div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- 5. SACRED DEITIES COLLAGE -->
-    <h2 class="section-title">Sacred Deities of Our Shivalay</h2>
-    <div class="five-col">
-      <div class="photo-placeholder collage-thumb"><div class="icon">📸</div><strong>Mata Parvati</strong><span>(Garbhagriha)</span></div>
-      <div class="photo-placeholder collage-thumb"><div class="icon">📸</div><strong>Shri Ganpati Bappa</strong><span>(Outer Sanctum)</span></div>
-      <div class="photo-placeholder collage-thumb"><div class="icon">📸</div><strong>Shri Kartikeya Swami</strong><span>(Outer Sanctum)</span></div>
-      <div class="photo-placeholder collage-thumb"><div class="icon">📸</div><strong>Maa Durga</strong><span>(Outer Sanctum)</span></div>
-      <div class="photo-placeholder collage-thumb"><div class="icon">📸</div><strong>Shri Hanuman Ji</strong><span>(Outer Sanctum)</span></div>
+  <!-- ============ VISIT ============ -->
+  <section class="section">
+    <div class="container split" style="align-items: stretch;">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="visit.eyebrow">Visit Us</span>
+        <h2 data-i18n="visit.title">Come for darshan</h2>
+        <div class="ornament" style="justify-content:flex-start"><span>❖</span></div>
+        <ul class="contact-list mt-3" id="contact-list"></ul>
+        <div class="btn-row mt-3">
+          <a class="btn" data-directions href="#" data-i18n="cta.directionsIcon">🧭 Get Directions</a>
+          <a class="btn btn--ghost" href="contact.html" data-i18n="visit.contact">Contact the Trust</a>
+        </div>
+      </div>
+      <div class="map-frame reveal reveal-d1" id="map"></div>
     </div>
-    <div style="text-align: center;">
-      <a href="deities.html" class="btn">View All Deities &amp; Details →</a>
-    </div>
-  </main>
+  </section>
 
-  <footer>
-    <p><strong>© 2026 Brooklyn Sarveshwar Charitable Trust</strong></p>
-    <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-    <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
-  </footer>
-
-  <script>
-    document.getElementById('aajKaDate').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-    function getNextLastSaturday() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      function lastSaturdayOfMonth(year, month) {
-        const lastDay = new Date(year, month + 1, 0);
-        const diff = (lastDay.getDay() + 1) % 7;
-        return new Date(year, month, lastDay.getDate() - diff);
-      }
-
-      let target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth());
-      if (target < today) {
-        target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth() + 1);
-      }
-
-      return target.toLocaleDateString('en-IN', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
-    }
-
-    const nextDateText = getNextLastSaturday();
-    document.getElementById('tickerSundarkandDate').textContent = nextDateText;
-    document.getElementById('cardSundarkandDate').textContent = nextDateText;
-  </script>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

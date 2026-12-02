@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Gallery | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Photos of Brooklyn Sarveshwar Shivalay — daily shringar, festivals, Sundarkand evenings and the temple's architecture.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Photo Gallery | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gallery" data-title-key="nav.gallery">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/gallery-festival-1.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.gallery">Gallery</span></p>
+      <h1 data-i18n="gal.h1">Darshan Gallery</h1>
+      <p data-i18n="gal.lead">Moments of devotion from our Shivalay — tap any photo to view it full screen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="chips" id="gallery-chips" role="group" aria-label="Filter photos"></div>
+      <div class="masonry" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--mandala" data-albums-wrap>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="gal.albumsEyebrow">Full Albums</span>
+        <h2 data-i18n="gal.albums">Browse every photo on Google Drive</h2>
+        <div class="ornament"><span>📁</span></div>
+      </div>
+      <div class="album-grid" id="albums"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-band reveal">
+      <div>
+        <h2 data-i18n="gal.shareT">Have beautiful photos of the Shivalay?</h2>
+        <p class="muted mt-1" data-i18n="gal.shareP">Share your festival and darshan photos with the Trust — the best ones will be featured here.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" data-wa data-wa-text="Pranam! I would like to share photos of the Shivalay." href="#">💬 WhatsApp</a>
+        <a class="btn btn--ghost" href="mailto:admin@sarveshwarshivalaybrooklyn.org?subject=Photos%20for%20the%20Shivalay%20gallery" data-i18n="gal.email">✉️ Email photos</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

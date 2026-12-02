@@ -1,108 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donations &amp; Contact | Brooklyn Sarveshwar Shivalay, Pune</title>
-  <style>
-    :root { --maroon: #7a0000; --maroon-dark: #4d0000; --saffron: #e65100; --gold: #d4af37; --cream: #fdf8f2; --text-dark: #2c1e16; --text-muted: #5c493e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-    .mantra-bar { background: var(--maroon-dark); color: #ffd54f; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--maroon), #991f00); color: #fff; padding: 16px 24px; border-bottom: 3px solid var(--gold); }
-    .nav-container { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-family: Georgia, serif; font-size: 22px; color: #fff; white-space: nowrap; }
-    .brand p { font-size: 11px; color: #ffe0b2; white-space: nowrap; }
-    nav { display: flex; flex-wrap: nowrap; gap: 5px; }
-    nav a { text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-
-    nav a:hover, nav a.active { background: var(--saffron); border-color: var(--gold); }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
-    .section-title { font-family: Georgia, serif; color: var(--maroon); font-size: 28px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 20px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; margin-bottom: 28px; }
-    .card { background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--maroon); }
-    .card h3 { color: var(--maroon); font-family: Georgia, serif; margin-bottom: 12px; font-size: 20px; }
-    .photo-placeholder { background: linear-gradient(145deg, #fff6eb, #f7e4cc); border: 2px dashed #c86d1f; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--maroon); height: 220px; width: 220px; margin: 14px auto; }
-    .photo-placeholder .icon { font-size: 36px; margin-bottom: 8px; }
-    .photo-placeholder span { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-    footer { background: var(--maroon-dark); color: #f5e6d3; text-align: center; padding: 24px 16px; margin-top: 48px; border-top: 3px solid var(--gold); font-size: 14px; }
-    @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate &amp; Contact | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Offer daan to Brooklyn Sarveshwar Shivalay by UPI or bank transfer, and contact the Brooklyn Sarveshwar Charitable Trust, Pride World City, Charholi, Pune.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Donate & Contact | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="mantra-bar">|| ॐ नमः शिवाय || श्री गणेशाय नमः || जय श्री राम ||</div>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>Brooklyn Sarveshwar Shivalay</h1>
-        <p>Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-      </div>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="history.html">Temple History</a>
-        <a href="deities.html">Deities</a>
-        <a href="timings.html">Timings &amp; Festivals</a>
-        <a href="videos.html">Videos</a>
-        <a href="seva.html">Seva Samiti</a>
-        <a href="contact.html" class="active">Donations &amp; Contact</a>
-      </nav>
+<body data-page="contact" data-title-key="nav.contact">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/temple-hero.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.contact">Donate &amp; Contact</span></p>
+      <h1 data-i18n="don.h1">Daan &amp; Contact</h1>
+      <p data-i18n="don.lead">Your offering keeps the diya burning — supporting daily puja, prasad, festivals and the care of our Shivalay.</p>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <h2 class="section-title">Donations &amp; Contact Information</h2>
-
-    <div class="two-col">
-      <div class="card" style="text-align: center;">
-        <h3>Scan UPI QR Code to Donate</h3>
-        <div class="photo-placeholder">
-          <div class="icon">📱 🏦</div>
-          <strong>[Official Trust UPI QR Code]</strong>
-          <span>Trust Bank Account Opening in Process — Coming Soon!</span>
+  <section class="section" id="donate">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="don.eyebrow">Offer Daan</span>
+        <h2 data-i18n="don.title">Ways to contribute</h2>
+        <div class="ornament"><span>🪔</span></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card card--top qr-card reveal">
+          <h3 data-i18n="don.upiT">Scan &amp; Pay by UPI</h3>
+          <p class="muted small" data-i18n="don.upiP">Works with GPay, PhonePe, Paytm, BHIM or any UPI app.</p>
+          <div class="frame"><img src="images/upi-qr.jpg" alt="Official UPI QR code of Brooklyn Sarveshwar Charitable Trust" data-i18n-alt="don.qrAlt" width="800" height="800"></div>
+          <div id="donate-upi" class="kv"></div>
         </div>
-        <p style="font-size: 13px; color: var(--text-muted);">Once active, scan using GPay, PhonePe, Paytm, or any UPI app.</p>
+        <div class="card card--top reveal reveal-d1" style="border-top-color: var(--gold);">
+          <h3 data-i18n="don.bankT">Bank Transfer (NEFT / IMPS / RTGS)</h3>
+          <p class="muted small" data-i18n="don.bankP">Please add your name and flat number in the transfer remarks.</p>
+          <div class="kv mt-2" id="donate-bank"></div>
+          <p class="notice notice--ok" id="donate-80g" hidden data-i18n="don.80g">Donations to the Trust are eligible for tax benefit under Section 80G. Ask for your 80G receipt.</p>
+          <p class="notice notice--info"><span data-i18n="don.receipt">For donation receipts, write to</span> <a href="mailto:admin@sarveshwarshivalaybrooklyn.org">admin@sarveshwarshivalaybrooklyn.org</a> <span data-i18n="don.receipt2">with your transaction details.</span></p>
+        </div>
       </div>
 
-      <div class="card">
-        <h3>Bank Account Details (NEFT / IMPS / RTGS)</h3>
-        <p style="margin-bottom: 10px;"><strong>Account Name:</strong> Brooklyn Sarveshwar Charitable Trust</p>
-        <p style="margin-bottom: 10px;"><strong>Bank Name:</strong> <em>[Bank Account Opening in Process]</em></p>
-        <p style="margin-bottom: 10px;"><strong>Account Number:</strong> <em>[Coming Soon]</em></p>
-        <p style="margin-bottom: 10px;"><strong>IFSC Code:</strong> <em>[Coming Soon]</em></p>
-        <p style="margin-bottom: 14px;"><strong>Branch:</strong> Charholi / Pune</p>
-        <p style="background: #fdf3e7; padding: 10px; border-radius: 6px; font-size: 14px;">
-          For donation receipts or assistance, please write to <strong>admin@sarveshwarshivalaybrooklyn.org</strong>.
-        </p>
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="card">
-        <h3>Temple Management &amp; Contact</h3>
-        <p style="margin-bottom: 10px;"><strong>Managed By:</strong> Brooklyn Sarveshwar Charitable Trust</p>
-        <p style="margin-bottom: 10px;"><strong>Address:</strong> Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105, Maharashtra, India</p>
-        <p style="margin-bottom: 10px;"><strong>Official Email:</strong> <a href="mailto:admin@sarveshwarshivalaybrooklyn.org" style="color: var(--maroon);">admin@sarveshwarshivalaybrooklyn.org</a></p>
-        <p style="margin-bottom: 10px;"><strong>Contact / WhatsApp:</strong> +91-XXXXXXXXXX</p>
-      </div>
-
-      <div class="card" style="padding: 14px;">
-        <h3>Location Map</h3>
-        <iframe
-          src="https://google.com"
-          width="100%"
-          height="240"
-          style="border:0; border-radius: 8px; margin-top: 8px;"
-          allowfullscreen=""
-          loading="lazy">
-        </iframe>
+      <div class="grid grid-3 mt-4">
+        <div class="card center reveal"><div class="card__icon" style="margin-inline:auto" aria-hidden="true">🌸</div><h4 data-i18n="use.1">Daily Puja &amp; Shringar</h4><p class="small muted" data-i18n="use.1p">Flowers, bilva patra, ghee, camphor and puja samagri.</p></div>
+        <div class="card center reveal reveal-d1"><div class="card__icon" style="margin-inline:auto" aria-hidden="true">🍛</div><h4 data-i18n="use.2">Prasad &amp; Bhandara</h4><p class="small muted" data-i18n="use.2p">Monthly Sundarkand Mahaprasad and festival bhandara.</p></div>
+        <div class="card center reveal reveal-d2"><div class="card__icon" style="margin-inline:auto" aria-hidden="true">🛕</div><h4 data-i18n="use.3">Mandir Upkeep</h4><p class="small muted" data-i18n="use.3p">Cleaning, lighting, repairs and future development.</p></div>
       </div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <p><strong>© 2026 Brooklyn Sarveshwar Charitable Trust</strong></p>
-    <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-    <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
-  </footer>
+  <section class="section section--sand section--mandala" id="contact">
+    <div class="container split" style="align-items: stretch;">
+      <div class="card reveal">
+        <span class="eyebrow" data-i18n="con.eyebrow">Get in touch</span>
+        <h2 data-i18n="con.title">Temple Management &amp; Contact</h2>
+        <ul class="contact-list mt-3" id="contact-list"></ul>
+        <div class="btn-row mt-3">
+          <a class="btn" data-directions href="#" data-i18n="cta.directionsIcon">🧭 Get Directions</a>
+          <a class="btn btn--ghost" data-wa href="#">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div class="map-frame reveal reveal-d1" id="map"></div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

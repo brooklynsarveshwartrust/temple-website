@@ -1,132 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Timings &amp; Festivals | Brooklyn Sarveshwar Shivalay, Pune</title>
-  <style>
-    :root { --maroon: #7a0000; --maroon-dark: #4d0000; --saffron: #e65100; --gold: #d4af37; --cream: #fdf8f2; --text-dark: #2c1e16; --text-muted: #5c493e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-    .mantra-bar { background: var(--maroon-dark); color: #ffd54f; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--maroon), #991f00); color: #fff; padding: 16px 24px; border-bottom: 3px solid var(--gold); }
-        .nav-container { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-family: Georgia, serif; font-size: 22px; color: #fff; white-space: nowrap; }
-    .brand p { font-size: 11px; color: #ffe0b2; white-space: nowrap; }
-    nav { display: flex; flex-wrap: nowrap; gap: 5px; }
-    nav a { text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-    nav a:hover, nav a.active { background: var(--saffron); border-color: var(--gold); }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
-    .section-title { font-family: Georgia, serif; color: var(--maroon); font-size: 28px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 20px; }
-    .sub-heading { font-family: Georgia, serif; color: var(--saffron); font-size: 22px; margin: 24px 0 14px; }
-    .card { background: #fff9f2; border-radius: 10px; padding: 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--saffron); margin-bottom: 28px; }
-    .card h3 { color: var(--maroon); font-family: Georgia, serif; margin-bottom: 10px; font-size: 20px; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eee; }
-    th { background: var(--maroon); color: #fff; }
-    footer { background: var(--maroon-dark); color: #f5e6d3; text-align: center; padding: 24px 16px; margin-top: 48px; border-top: 3px solid var(--gold); font-size: 14px; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timings &amp; Festivals | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Darshan and aarti timings, weekly observances, the monthly Hanuman Ji Sundarkand Path and the annual festival calendar of Brooklyn Sarveshwar Shivalay, Pune.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Timings & Festivals | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="mantra-bar">|| ॐ नमः शिवाय || श्री गणेशाय नमः || जय श्री राम ||</div>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>Brooklyn Sarveshwar Shivalay</h1>
-        <p>Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
+<body data-page="timings" data-title-key="nav.timings">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/temple-night.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.timings">Timings</span></p>
+      <h1 data-i18n="tim.h1">Timings, Sundarkand &amp; Festivals</h1>
+      <p data-i18n="tim.lead">Plan your darshan, join the monthly Sundarkand, and celebrate every utsav with us.</p>
+      <div class="hero__status">
+        <span class="status-pill" data-status></span>
+        <span class="status-pill" id="next-aarti"></span>
       </div>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="history.html">Temple History</a>
-        <a href="deities.html">Deities</a>
-        <a href="timings.html" class="active">Timings &amp; Festivals</a>
-        <a href="videos.html">Videos</a>
-        <a href="seva.html">Seva Samiti</a>
-        <a href="contact.html">Donations &amp; Contact</a>
-      </nav>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <h2 class="section-title">Temple Timings, Sundarkand &amp; Festivals</h2>
-
-    <h3 class="sub-heading">Daily Darshan &amp; Aarti Schedule</h3>
-        <table>
-      <thead>
-        <tr>
-          <th>Session</th>
-          <th>Temple Darshan Hours</th>
-          <th>Daily Maha Aarti</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Morning Session</strong></td>
-          <td>6:00 AM – 1:00 PM</td>
-          <td>7:00 AM</td>
-        </tr>
-        <tr>
-          <td><strong>Evening Session</strong></td>
-          <td>4:00 PM – 9:00 PM</td>
-          <td>7:30 PM</td>
-        </tr>
-      </tbody>
-    </table>
-
-
-    <div class="card">
-      <h3>🚩 Monthly Shri Hanuman Ji Sundarkand Path</h3>
-      <p style="margin-bottom: 8px;"><strong>Recurring Schedule:</strong> Last Saturday of every month</p>
-      <p style="margin-bottom: 8px;"><strong>Next Scheduled Date:</strong> <span id="pageSundarkandDate">Last Saturday of This Month</span></p>
-      <p style="margin-bottom: 8px;"><strong>Evening Program:</strong> 5:30 PM Sankalp &amp; Hanuman Chalisa → 6:00 PM Sampoorna Sundarkand Path → 7:45 PM Maha Aarti &amp; Mahaprasad.</p>
-      <p style="font-size: 14px; color: var(--text-muted);">*Families wishing to sponsor monthly Sundarkand Prasad or floral decoration may contact the Temple Seva Samiti.</p>
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="tim.dailyEyebrow">Every Day</span>
+        <h2 data-i18n="tim.daily">Darshan &amp; Aarti Schedule</h2>
+        <div class="ornament"><span>🪔</span></div>
+        <p data-i18n="tim.dailyNote">All times are India Standard Time. Timings may extend on festival days.</p>
+      </div>
+      <div class="schedule" id="sessions"></div>
     </div>
+  </section>
 
-    <h3 class="sub-heading">Upcoming &amp; Annual Festivals</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Festival</th>
-          <th>Celebration Highlights</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Maha Shivaratri</strong></td><td>Day-long Rudrabhishek, special Shringar, Bhajan Sandhya &amp; Night Puja</td></tr>
-        <tr><td><strong>Hanuman Jayanti</strong></td><td>Janmotsav Puja, Sampoorna Sundarkand Path, Maha Aarti &amp; Bhandara</td></tr>
-        <tr><td><strong>Shravan Somvar</strong></td><td>Special Monday Rudrabhishek, Shivling Shringar &amp; Evening Aarti</td></tr>
-        <tr><td><strong>Ganesh Chaturthi</strong></td><td>Community Ganpati Sthapana, Daily Aarti &amp; Cultural Gatherings</td></tr>
-        <tr><td><strong>Navratri &amp; Durga Ashtami</strong></td><td>Nine-day Devi Puja, Ashtami Havan &amp; Kanya Pujan</td></tr>
-        <tr><td><strong>Kojagiri Purnima &amp; Datta Jayanti</strong></td><td>Evening Bhajan, Aarti &amp; Prasad distribution</td></tr>
-      </tbody>
-    </table>
-  </main>
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="tim.weekEyebrow">Through the Week</span>
+        <h2 data-i18n="tim.week">Weekly Observances</h2>
+        <div class="ornament"><span>📿</span></div>
+      </div>
+      <div class="week-grid reveal" id="week"></div>
+    </div>
+  </section>
 
-  <footer>
-    <p><strong>© 2026 Brooklyn Sarveshwar Charitable Trust</strong></p>
-    <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-    <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
-  </footer>
-    <script>
-    function getNextLastSaturday() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      function lastSaturdayOfMonth(year, month) {
-        const lastDay = new Date(year, month + 1, 0);
-        const diff = (lastDay.getDay() + 1) % 7;
-        return new Date(year, month, lastDay.getDate() - diff);
-      }
-      let target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth());
-      if (target < today) {
-        target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth() + 1);
-      }
-      return target.toLocaleDateString('en-IN', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-    }
-    document.getElementById('pageSundarkandDate').textContent = getNextLastSaturday();
-  </script>
+  <section class="section section--maroon section--mandala" id="sundarkand">
+    <div class="container split" style="align-items: start;">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="sk.eyebrow">Every Last Saturday</span>
+        <h2 data-i18n="sk.title">Monthly Shri Hanuman Ji Sundarkand Path</h2>
+        <p class="mt-2" style="color:#ffe0b2"><span data-i18n="sk.next">Next date:</span> <strong id="sk-date" style="color:#fff"></strong></p>
+        <ol class="program mt-3" id="sk-program"></ol>
+        <p class="small mt-2" style="color:#f2d9bf" data-i18n="sk.sponsor">Families wishing to sponsor the monthly Sundarkand Prasad or floral decoration may contact the Temple Seva Samiti.</p>
+        <div class="btn-row mt-3">
+          <a class="btn btn--gold" id="sk-cal" href="#" target="_blank" rel="noopener" data-i18n="cta.addCalIcon">📅 Add to Google Calendar</a>
+          <a class="btn btn--light" href="seva.html#opportunities" data-i18n="sk.sponsorBtn">Sponsor Prasad</a>
+        </div>
+      </div>
+      <div class="countdown-card reveal reveal-d1" style="background: rgba(0,0,0,.25);">
+        <span class="eyebrow" data-i18n="sk.countdown">Begins in</span>
+        <h3 data-cd-name></h3>
+        <p class="countdown-card__date" data-cd-date></p>
+        <div class="countdown" id="countdown" data-mode="sundarkand"></div>
+        <p data-cd-live hidden class="mt-2"><strong data-i18n="cd.live">🔔 Happening now — come for darshan!</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="festivals">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="fest.eyebrow">Utsav Calendar</span>
+        <h2 data-i18n="fest.title">Upcoming &amp; Annual Festivals</h2>
+        <div class="ornament"><span>🎉</span></div>
+        <p data-i18n="fest.note">Festival dates follow the Hindu panchang. Tap “Add” to save any festival to your Google Calendar.</p>
+      </div>
+      <div class="table-wrap reveal"><table id="festival-table"></table></div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

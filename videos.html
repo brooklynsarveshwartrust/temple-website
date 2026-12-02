@@ -1,110 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Videos &amp; Live Darshan | Brooklyn Sarveshwar Shivalay, Pune</title>
-  <style>
-    :root { --maroon: #7a0000; --maroon-dark: #4d0000; --saffron: #e65100; --gold: #d4af37; --cream: #fdf8f2; --text-dark: #2c1e16; --text-muted: #5c493e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-    .mantra-bar { background: var(--maroon-dark); color: #ffd54f; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--maroon), #991f00); color: #fff; padding: 16px 24px; border-bottom: 3px solid var(--gold); }
-        .nav-container { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-family: Georgia, serif; font-size: 22px; color: #fff; white-space: nowrap; }
-    .brand p { font-size: 11px; color: #ffe0b2; white-space: nowrap; }
-    nav { display: flex; flex-wrap: nowrap; gap: 5px; }
-    nav a { text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-
-    nav a:hover, nav a.active { background: var(--saffron); border-color: var(--gold); }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
-    .section-title { font-family: Georgia, serif; color: var(--maroon); font-size: 28px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 20px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
-    .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--maroon); }
-    .card h3 { color: var(--maroon); font-family: Georgia, serif; margin: 12px 0 6px; font-size: 19px; }
-    .video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #1a0d08; }
-    .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .video-placeholder { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffe0b2; text-align: center; padding: 16px; }
-    .btn { display: inline-block; background: #c62828; color: #fff; padding: 11px 22px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 10px; }
-    .btn:hover { background: var(--saffron); }
-    footer { background: var(--maroon-dark); color: #f5e6d3; text-align: center; padding: 24px 16px; margin-top: 48px; border-top: 3px solid var(--gold); font-size: 14px; }
-    @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos &amp; Live Darshan | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Watch Sundarkand Path, Rudrabhishek, Pran Pratishtha and festival videos from Brooklyn Sarveshwar Shivalay, Pune.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Videos | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="mantra-bar">|| ॐ नमः शिवाय || श्री गणेशाय नमः || जय श्री राम ||</div>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>Brooklyn Sarveshwar Shivalay</h1>
-        <p>Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-      </div>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="history.html">Temple History</a>
-        <a href="deities.html">Deities</a>
-        <a href="timings.html">Timings &amp; Festivals</a>
-        <a href="videos.html" class="active">Videos</a>
-        <a href="seva.html">Seva Samiti</a>
-        <a href="contact.html">Donations &amp; Contact</a>
-      </nav>
+<body data-page="videos" data-title-key="nav.videos">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/temple-night.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.videos">Videos</span></p>
+      <h1 data-i18n="vid.h1">Videos, Bhajans &amp; Live Darshan</h1>
+      <p data-i18n="vid.lead">Relive Sundarkand evenings, abhishek and festival celebrations at the Shivalay.</p>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <h2 class="section-title">Temple Videos, Bhajans &amp; Live Darshan</h2>
-
-    <!-- Featured Main Video -->
-    <div class="card" style="margin-bottom: 28px; border-top-color: var(--saffron);">
-      <div class="video-box">
-        <!-- Replace VIDEO_ID_1 below with your YouTube Video ID (the letters after v= in the YouTube URL) -->
-        <!-- Example: <iframe src="https://youtube.com" allowfullscreen></iframe> -->
-        <div class="video-placeholder">
-          <div style="font-size: 42px; margin-bottom: 8px;">▶️</div>
-          <strong>[Featured YouTube Video: Monthly Sundarkand Path / Sandhya Maha Aarti]</strong>
-          <span style="font-size: 13px; margin-top: 6px;">Paste your YouTube Video ID in videos.html to display here</span>
-        </div>
-      </div>
-      <h3>Featured: Shri Hanuman Ji Sundarkand Path &amp; Maha Aarti</h3>
-      <p style="font-size: 14px; color: var(--text-muted);">Recorded at Brooklyn Sarveshwar Shivalay, Pride World City, Charholi, Pune.</p>
-    </div>
-
-    <!-- Video Grid -->
-    <div class="two-col">
-      <div class="card">
-        <div class="video-box">
-          <div class="video-placeholder">
-            <div style="font-size: 36px; margin-bottom: 6px;">▶️</div>
-            <strong>[YouTube Video 2: Rudrabhishek &amp; Shringar]</strong>
-          </div>
-        </div>
-        <h3>Shri Sarveshwar Mahadev Rudrabhishek</h3>
-        <p style="font-size: 14px; color: var(--text-muted);">Sacred Monday (Somvar) Abhishek &amp; Vedic chanting.</p>
+  <section class="section">
+    <div class="container">
+      <div class="card card--top live-banner reveal mt-1" id="live-banner" hidden style="margin-bottom: 30px; border-top-color:#ff1744;">
+        <div><h3><span class="live-dot" aria-hidden="true"></span><span data-i18n="vid.liveT">We are live right now</span></h3><p class="muted" data-i18n="vid.liveP">Join the aarti live from wherever you are.</p></div>
+        <a class="btn" href="#" target="_blank" rel="noopener" data-i18n="vid.liveBtn">Watch Live ▶</a>
       </div>
 
-      <div class="card">
-        <div class="video-box">
-          <div class="video-placeholder">
-            <div style="font-size: 36px; margin-bottom: 6px;">▶️</div>
-            <strong>[YouTube Video 3: Pran Pratishtha / Festival Highlights]</strong>
-          </div>
-        </div>
-        <h3>Pran Pratishtha &amp; Festival Celebrations</h3>
-        <p style="font-size: 14px; color: var(--text-muted);">Community celebrations and Bhajan Sandhya at the Shivalay.</p>
+      <article class="video-card video-feature reveal" id="video-feature"></article>
+      <div class="video-grid" id="video-grid" data-start="1"></div>
+
+      <div class="card center mt-4 reveal" data-yt-wrap>
+        <h3 data-i18n="vid.channelT">Subscribe to our YouTube channel</h3>
+        <p class="muted" data-i18n="vid.channelP">Get alerts for live aarti, monthly Sundarkand streams and festival recordings.</p>
+        <div class="btn-row btn-row--center mt-2"><a class="btn" id="yt-channel" href="#" target="_blank" rel="noopener" data-i18n="vid.channelBtn">Visit YouTube Channel ▶</a></div>
       </div>
     </div>
+  </section>
 
-    <div class="card" style="text-align: center;">
-      <h3>Watch More on Our Official YouTube Channel</h3>
-      <p style="margin-bottom: 10px;">Subscribe to receive alerts for Live Aarti, Monthly Sundarkand streams, and festival recordings.</p>
-      <a href="https://youtube.com" target="_blank" class="btn">Visit YouTube Channel ▶</a>
-    </div>
-  </main>
-
-  <footer>
-    <p><strong>© 2026 Brooklyn Sarveshwar Charitable Trust</strong></p>
-    <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-    <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
-  </footer>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -1,76 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Temple History | Brooklyn Sarveshwar Shivalay, Pune</title>
-  <style>
-    :root { --maroon: #7a0000; --maroon-dark: #4d0000; --saffron: #e65100; --gold: #d4af37; --cream: #fdf8f2; --text-dark: #2c1e16; --text-muted: #5c493e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-    .mantra-bar { background: var(--maroon-dark); color: #ffd54f; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--maroon), #991f00); color: #fff; padding: 16px 24px; border-bottom: 3px solid var(--gold); }
-        .nav-container { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-family: Georgia, serif; font-size: 22px; color: #fff; white-space: nowrap; }
-    .brand p { font-size: 11px; color: #ffe0b2; white-space: nowrap; }
-    nav { display: flex; flex-wrap: nowrap; gap: 5px; }
-    nav a { text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-    nav a:hover, nav a.active { background: var(--saffron); border-color: var(--gold); }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
-    .section-title { font-family: Georgia, serif; color: var(--maroon); font-size: 28px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 20px; }
-    .sub-heading { font-family: Georgia, serif; color: var(--saffron); font-size: 22px; margin: 24px 0 14px; }
-    .card { background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--maroon); margin-bottom: 24px; }
-    .timeline-item { border-left: 3px solid var(--saffron); padding-left: 18px; margin-bottom: 20px; }
-    .timeline-item h4 { color: var(--maroon); font-size: 18px; }
-    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .photo-placeholder { background: linear-gradient(145deg, #fff6eb, #f7e4cc); border: 2px dashed #c86d1f; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--maroon); height: 280px; }
-    .photo-placeholder .icon { font-size: 36px; margin-bottom: 8px; }
-    footer { background: var(--maroon-dark); color: #f5e6d3; text-align: center; padding: 24px 16px; margin-top: 48px; border-top: 3px solid var(--gold); font-size: 14px; }
-    @media (max-width: 850px) { .three-col { grid-template-columns: 1fr; } }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our History | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="How the residents of Brooklyn Society, Pride World City built Brooklyn Sarveshwar Shivalay — from a shared vision to Bhoomi Pujan, construction and Pran Pratishtha.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Our History | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="mantra-bar">|| ॐ नमः शिवाय || श्री गणेशाय नमः || जय श्री राम ||</div>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>Brooklyn Sarveshwar Shivalay</h1>
-        <p>Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
+<body data-page="history" data-title-key="nav.history">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/temple-night.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.history">History</span></p>
+      <h1 data-i18n="hist.h1">The Story of Our Shivalay</h1>
+      <p data-i18n="hist.lead">Every sacred temple begins with shared faith. Ours began with the families of Brooklyn Society.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="hist.eyebrow">Our Beginnings</span>
+        <h2 data-i18n="hist.title">A temple within our community</h2>
+        <div class="ornament" style="justify-content:flex-start"><span>❖</span></div>
+        <p class="mt-2" data-i18n="hist.p1">Brooklyn Sarveshwar Shivalay was envisioned by the residents of Brooklyn Society, Pride World City (Charholi, Pune) to establish a serene spiritual centre right within our residential community — a place where children grow up with our traditions, elders find peace, and neighbours become one family.</p>
+        <p data-i18n="hist.p2">What began as a heartfelt conversation among a few families became a collective mission, built entirely on voluntary contributions and tireless seva.</p>
       </div>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="history.html" class="active">Temple History</a>
-        <a href="deities.html">Deities</a>
-        <a href="timings.html">Timings &amp; Festivals</a>
-        <a href="videos.html">Videos</a>
-        <a href="seva.html">Seva Samiti</a>
-        <a href="contact.html">Donations &amp; Contact</a>
-      </nav>
+      <div class="arch-wrap reveal reveal-d1" style="max-width: 460px; margin-inline: auto; width: 100%;">
+        <div class="arch arch--wide"><img src="images/temple-hero.jpg" alt="Brooklyn Sarveshwar Shivalay" loading="lazy"></div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <h2 class="section-title">History of Brooklyn Sarveshwar Shivalay</h2>
-    <div class="card">
-      <p style="margin-bottom: 18px;">Every sacred temple begins with shared faith and collective devotion. <strong>Brooklyn Sarveshwar Shivalay</strong> was envisioned by the residents of <strong>Brooklyn Society, Pride World City (Charholi, Pune)</strong> to establish a serene spiritual center right within our residential community.</p>
-      <div class="timeline-item"><h4>1. The Community Vision</h4><p>Residents of Brooklyn Society came together with the heartfelt aspiration of building a traditional Shivalay within the society premises.</p></div>
-      <div class="timeline-item"><h4>2. Bhoomi Pujan &amp; Sanctum Construction</h4><p>With voluntary contributions and tireless seva from society families, Bhoomi Pujan was performed and the Garbhagriha and Outer Sanctum were constructed.</p></div>
-      <div class="timeline-item"><h4>3. Pran Pratishtha Mahotsav</h4><p>Amidst Vedic chanting and Havan, <strong>Shri Sarveshwar Mahadev</strong> and <strong>Mata Parvati</strong> were consecrated in the Garbhagriha, alongside <strong>Shri Ganpati Bappa, Shri Kartikeya Swami, Maa Durga, and Shri Hanuman Ji</strong> in the outer sanctum.</p></div>
-      <div class="timeline-item"><h4>4. Establishment of Brooklyn Sarveshwar Charitable Trust</h4><p>To ensure transparent governance, daily ritual continuity, and social welfare initiatives, the <strong>Brooklyn Sarveshwar Charitable Trust</strong> was formally constituted.</p></div>
+  <section class="section section--sand section--mandala">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="hist.journey">The Journey</span>
+        <h2 data-i18n="hist.milestones">Milestones of Faith</h2>
+        <div class="ornament"><span>🔱</span></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal" data-step="1">
+          <div class="tl-item__media"><div class="frame"><img src="images/history-vision.jpg" alt="Residents of Brooklyn Society meeting to plan the Shivalay" loading="lazy"></div></div>
+          <div><h3 data-i18n="hist.t1">The Community Vision</h3><p data-i18n="hist.t1p">Residents of Brooklyn Society came together with the heartfelt aspiration of building a traditional Shivalay within the society premises.</p></div>
+        </div>
+        <div class="tl-item reveal" data-step="2">
+          <div class="tl-item__media"><div class="frame"><img src="images/history-bhoomi-pujan.jpg" alt="Bhoomi Pujan ceremony" loading="lazy"></div></div>
+          <div><h3 data-i18n="hist.t2">Bhoomi Pujan &amp; Construction</h3><p data-i18n="hist.t2p">With voluntary contributions and tireless seva from society families, Bhoomi Pujan was performed and the Garbhagriha and outer sanctum were constructed.</p></div>
+        </div>
+        <div class="tl-item reveal" data-step="3">
+          <div class="tl-item__media"><div class="frame"><img src="images/history-pran-pratishtha.jpg" alt="Pran Pratishtha Mahotsav" loading="lazy"></div></div>
+          <div><h3 data-i18n="hist.t3">Pran Pratishtha Mahotsav</h3><p data-i18n="hist.t3p">Amidst Vedic chanting and havan, Shri Sarveshwar Mahadev and Mata Parvati were consecrated in the Garbhagriha, alongside Shri Ganpati Bappa, Shri Kartikeya Swami, Maa Durga and Shri Hanuman Ji in the outer sanctum.</p></div>
+        </div>
+        <div class="tl-item reveal" data-step="4">
+          <div class="tl-item__media"><div class="frame"><img src="images/history-construction.jpg" alt="The completed Shivalay" loading="lazy"></div></div>
+          <div><h3 data-i18n="hist.t4">The Charitable Trust</h3><p data-i18n="hist.t4p">To ensure transparent governance, continuity of daily rituals and social-welfare initiatives, the Brooklyn Sarveshwar Charitable Trust was formally constituted.</p></div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <h3 class="sub-heading">Milestone Photo Archive</h3>
-    <div class="three-col">
-      <div class="photo-placeholder"><div class="icon">📸</div><strong>[Photo Placeholder: Bhoomi Pujan Ceremony]</strong></div>
-      <div class="photo-placeholder"><div class="icon">📸</div><strong>[Photo Placeholder: Mandir Construction]</strong></div>
-      <div class="photo-placeholder"><div class="icon">📸</div><strong>[Photo Placeholder: Pran Pratishtha Mahotsav]</strong></div>
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="hist.trustEyebrow">The Trust</span>
+        <h2 data-i18n="hist.trustTitle">What guides us</h2>
+        <div class="ornament"><span>❖</span></div>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card--top reveal"><div class="card__icon" aria-hidden="true">⚖️</div><h3 data-i18n="hist.v1">Transparent Governance</h3><p class="muted" data-i18n="hist.v1p">Every offering is accounted for and used for the mandir and the community.</p></div>
+        <div class="card card--top reveal reveal-d1"><div class="card__icon" aria-hidden="true">🪔</div><h3 data-i18n="hist.v2">Unbroken Rituals</h3><p class="muted" data-i18n="hist.v2p">Daily puja, aarti and festival traditions performed with devotion and Vedic discipline.</p></div>
+        <div class="card card--top reveal reveal-d2"><div class="card__icon" aria-hidden="true">🤲</div><h3 data-i18n="hist.v3">Seva &amp; Welfare</h3><p class="muted" data-i18n="hist.v3p">Prasad, bhandara and community programmes that bring every family together.</p></div>
+      </div>
+      <div class="center mt-4 reveal">
+        <a class="btn" href="seva.html" data-i18n="hist.cta">Be part of the next chapter →</a>
+      </div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <p><strong>© 2026 Brooklyn Sarveshwar Charitable Trust</strong></p>
-    <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-    <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
-  </footer>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

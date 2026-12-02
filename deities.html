@@ -1,117 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deities | Brooklyn Sarveshwar Shivalay, Pune</title>
-  <style>
-    :root { --maroon: #7a0000; --maroon-dark: #4d0000; --saffron: #e65100; --gold: #d4af37; --cream: #fdf8f2; --text-dark: #2c1e16; --text-muted: #5c493e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-    .mantra-bar { background: var(--maroon-dark); color: #ffd54f; text-align: center; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--maroon), #991f00); color: #fff; padding: 16px 24px; border-bottom: 3px solid var(--gold); }
-    .nav-container { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-family: Georgia, serif; font-size: 22px; color: #fff; white-space: nowrap; }
-    .brand p { font-size: 11px; color: #ffe0b2; white-space: nowrap; }
-    nav { display: flex; flex-wrap: nowrap; gap: 5px; }
-    nav a { text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-    nav a:hover, nav a.active { background: var(--saffron); border-color: var(--gold); }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
-    .section-title { font-family: Georgia, serif; color: var(--maroon); font-size: 28px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 20px; }
-    .sub-heading { font-family: Georgia, serif; color: var(--saffron); font-size: 22px; margin: 24px 0 14px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin-bottom: 24px; }
-    .card { background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-top: 4px solid var(--maroon); }
-    .card h3 { color: var(--maroon); font-family: Georgia, serif; margin-bottom: 10px; font-size: 20px; }
-    .photo-placeholder { background: linear-gradient(145deg, #fff6eb, #f7e4cc); border: 2px dashed #c86d1f; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--maroon); height: 300px; }
-    .photo-placeholder .icon { font-size: 36px; margin-bottom: 8px; }
-    footer { background: var(--maroon-dark); color: #f5e6d3; text-align: center; padding: 24px 16px; margin-top: 48px; border-top: 3px solid var(--gold); font-size: 14px; }
-    @media (max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deities | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Shri Sarveshwar Mahadev and Mata Parvati in the Garbhagriha, with Ganpati Bappa, Kartikeya Swami, Maa Durga and Hanuman Ji in the outer sanctum — special days and seva.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Deities | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="mantra-bar">|| ॐ नमः शिवाय || श्री गणेशाय नमः || जय श्री राम ||</div>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>Brooklyn Sarveshwar Shivalay</h1>
-        <p>Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-      </div>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="history.html">Temple History</a>
-        <a href="deities.html" class="active">Deities</a>
-        <a href="timings.html">Timings &amp; Festivals</a>
-        <a href="videos.html">Videos</a>
-        <a href="seva.html">Seva Samiti</a>
-        <a href="contact.html">Donations &amp; Contact</a>
-      </nav>
+<body data-page="deities" data-title-key="nav.deities">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/shiv-sarveshwar.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.deities">Deities</span></p>
+      <h1 data-i18n="dei.h1">Sacred Deities of the Shivalay</h1>
+      <p data-i18n="dei.lead">Six divine forms bless our community — each with their own days of worship and seva.</p>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <h2 class="section-title">Sacred Deities of the Shivalay</h2>
+  <section class="section">
+    <div class="container">
 
-    <h3 class="sub-heading">Garbhagriha (Inner Sanctum)</h3>
-    <div class="two-col card">
-      <div class="photo-placeholder"><div class="icon">🔱 📸</div><strong>[DSLR Portrait: Shri Sarveshwar Mahadev]</strong><span>Garbhagriha — Presiding Deity</span></div>
-      <div>
-        <h3>1. Shri Sarveshwar Mahadev (Lord Shiva)</h3>
-        <p>The presiding deity enshrined in the Garbhagriha, Shri Sarveshwar Mahadev blesses the entire Brooklyn community with peace, auspiciousness, and divine protection.</p>
-        <p style="margin-top: 10px;"><strong>Special Days &amp; Seva:</strong> Monday (Somvar) Jalabhishek, Bilva Patra offering, Pradosh Vrat, Shravan Somvar, and Maha Shivaratri.</p>
+      <div class="sanctum-label reveal" data-i18n="dei.garbha">Garbhagriha · Inner Sanctum</div>
+
+      <article class="deity-row" id="shiv">
+        <div class="deity-row__img reveal"><div class="arch"><img src="images/shiv-sarveshwar.jpg" alt="Shri Sarveshwar Mahadev" loading="lazy"></div></div>
+        <div class="reveal reveal-d1">
+          <span class="deity-row__num">01</span>
+          <h3 data-i18n="d.shivFull">Shri Sarveshwar Mahadev</h3>
+          <p class="mantra" lang="sa">ॐ नमः शिवाय</p>
+          <p data-i18n="dei.shivP">The presiding deity enshrined in the Garbhagriha. As Sarveshwar — the Lord of all — Mahadev blesses the entire Brooklyn community with peace, auspiciousness and divine protection.</p>
+          <ul class="tag-list">
+            <li class="tag" data-i18n="tag.somvar">Somvar Jalabhishek</li>
+            <li class="tag" data-i18n="tag.bilva">Bilva Patra</li>
+            <li class="tag" data-i18n="tag.pradosh">Pradosh Vrat</li>
+            <li class="tag" data-i18n="tag.shravan">Shravan Somvar</li>
+            <li class="tag" data-i18n="tag.shivaratri">Maha Shivaratri</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="deity-row" id="parvati">
+        <div class="deity-row__img reveal"><div class="arch"><img src="images/parvati.jpg" alt="Mata Parvati" loading="lazy"></div></div>
+        <div class="reveal reveal-d1">
+          <span class="deity-row__num">02</span>
+          <h3 data-i18n="d.parvati">Mata Parvati</h3>
+          <p class="mantra" lang="sa">ॐ पार्वत्यै नमः</p>
+          <p data-i18n="dei.parvatiP">Enshrined alongside Lord Shiva in the Garbhagriha, Mata Parvati embodies divine grace, maternal compassion, devotion and family harmony.</p>
+          <ul class="tag-list">
+            <li class="tag" data-i18n="tag.teej">Haritalika Teej</li>
+            <li class="tag" data-i18n="tag.mangala">Mangala Gauri</li>
+            <li class="tag" data-i18n="tag.navratri">Navratri</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="sanctum-label reveal" data-i18n="dei.outer">Outer Sanctum · Mandap</div>
+
+      <article class="deity-row" id="ganpati">
+        <div class="deity-row__img reveal"><div class="arch"><img src="images/ganpati.jpg" alt="Shri Ganpati Bappa" loading="lazy"></div></div>
+        <div class="reveal reveal-d1">
+          <span class="deity-row__num">03</span>
+          <h3 data-i18n="d.ganpati">Shri Ganpati Bappa</h3>
+          <p class="mantra" lang="sa">ॐ गं गणपतये नमः</p>
+          <p data-i18n="dei.ganpatiP">Pratham Pujya — invoked first before every auspicious ceremony. Ganpati Bappa removes obstacles and bestows wisdom and prosperity upon all devotees.</p>
+          <ul class="tag-list">
+            <li class="tag" data-i18n="tag.sankashti">Sankashti Chaturthi</li>
+            <li class="tag" data-i18n="tag.vinayaka">Vinayaka Chaturthi</li>
+            <li class="tag" data-i18n="tag.ganeshotsav">Ganeshotsav</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="deity-row" id="kartikeya">
+        <div class="deity-row__img reveal"><div class="arch"><img src="images/kartikeya.jpg" alt="Shri Kartikeya Swami" loading="lazy"></div></div>
+        <div class="reveal reveal-d1">
+          <span class="deity-row__num">04</span>
+          <h3 data-i18n="d.kartikeya">Shri Kartikeya Swami</h3>
+          <p class="mantra" lang="sa">ॐ शरवणभवाय नमः</p>
+          <p data-i18n="dei.kartikeyaP">Elder son of Lord Shiva and Mata Parvati, Kartikeya Swami symbolises courage, spiritual discipline, knowledge and triumph over negativity.</p>
+          <ul class="tag-list">
+            <li class="tag" data-i18n="tag.skanda">Skanda Shashti</li>
+            <li class="tag" data-i18n="tag.tuesday">Tuesday Prayers</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="deity-row" id="durga">
+        <div class="deity-row__img reveal"><div class="arch"><img src="images/durga.jpg" alt="Maa Durga" loading="lazy"></div></div>
+        <div class="reveal reveal-d1">
+          <span class="deity-row__num">05</span>
+          <h3 data-i18n="d.durga">Maa Durga</h3>
+          <p class="mantra" lang="sa">ॐ दुं दुर्गायै नमः</p>
+          <p data-i18n="dei.durgaP">The supreme manifestation of Adi Shakti, Maa Durga protects her devotees from all adversity and inspires strength, righteousness and fearlessness.</p>
+          <ul class="tag-list">
+            <li class="tag" data-i18n="tag.navratri2">Sharad &amp; Chaitra Navratri</li>
+            <li class="tag" data-i18n="tag.ashtami">Durga Ashtami Havan</li>
+            <li class="tag" data-i18n="tag.friday">Fridays</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="deity-row" id="hanuman">
+        <div class="deity-row__img reveal"><div class="arch"><img src="images/hanuman.jpg" alt="Shri Hanuman Ji" loading="lazy"></div></div>
+        <div class="reveal reveal-d1">
+          <span class="deity-row__num">06</span>
+          <h3 data-i18n="d.hanuman">Shri Hanuman Ji</h3>
+          <p class="mantra" lang="sa">ॐ हं हनुमते नमः</p>
+          <p data-i18n="dei.hanumanP">The eternal symbol of selfless bhakti, strength and service to Shri Ram. Devotees gather every Saturday for Hanuman Chalisa, and on the last Saturday of every month for the collective Sundarkand Path.</p>
+          <ul class="tag-list">
+            <li class="tag" data-i18n="tag.saturday">Saturday Chalisa</li>
+            <li class="tag" data-i18n="tag.sundarkand">Monthly Sundarkand</li>
+            <li class="tag" data-i18n="tag.jayanti">Hanuman Jayanti</li>
+          </ul>
+          <div class="btn-row mt-2"><a class="btn btn--sm" href="aarti.html#chalisa" data-i18n="dei.chalisa">Read Hanuman Chalisa →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section section--sand section--mandala">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="et.eyebrow">Darshan Etiquette</span>
+        <h2 data-i18n="et.title">Visiting the Shivalay</h2>
+        <div class="ornament"><span>🙏</span></div>
+      </div>
+      <div class="grid grid-4">
+        <div class="card reveal"><div class="card__icon" aria-hidden="true">👟</div><h4 data-i18n="et.1">Footwear outside</h4><p class="small muted" data-i18n="et.1p">Please leave footwear at the stand near the entrance.</p></div>
+        <div class="card reveal reveal-d1"><div class="card__icon" aria-hidden="true">👘</div><h4 data-i18n="et.2">Modest attire</h4><p class="small muted" data-i18n="et.2p">Traditional or modest clothing is appreciated in the sanctum.</p></div>
+        <div class="card reveal reveal-d2"><div class="card__icon" aria-hidden="true">🔕</div><h4 data-i18n="et.3">Silence phones</h4><p class="small muted" data-i18n="et.3p">Keep phones on silent, especially during aarti and path.</p></div>
+        <div class="card reveal reveal-d3"><div class="card__icon" aria-hidden="true">🌿</div><h4 data-i18n="et.4">Keep it sacred</h4><p class="small muted" data-i18n="et.4p">Offer flowers and prasad at the designated place; help keep the premises clean.</p></div>
       </div>
     </div>
+  </section>
 
-    <div class="two-col card">
-      <div class="photo-placeholder"><div class="icon">🌸 📸</div><strong>[DSLR Portrait: Mata Parvati]</strong><span>Garbhagriha</span></div>
-      <div>
-        <h3>2. Mata Parvati</h3>
-        <p>Enshrined alongside Lord Shiva in the Garbhagriha, Mata Parvati embodies divine grace, maternal compassion, devotion, and family harmony.</p>
-        <p style="margin-top: 10px;"><strong>Special Days &amp; Seva:</strong> Haritalika Teej, Shravan Tuesdays (Mangala Gauri), and Navratri celebrations.</p>
-      </div>
-    </div>
-
-    <h3 class="sub-heading">Outer Sanctum (Mandap / Parikrama Deities)</h3>
-    <div class="two-col card">
-      <div class="photo-placeholder"><div class="icon">🕉️ 📸</div><strong>[DSLR Portrait: Shri Ganpati Bappa]</strong><span>Outer Sanctum</span></div>
-      <div>
-        <h3>3. Shri Ganpati Bappa</h3>
-        <p><em>Pratham Pujya</em>—invoked first before every auspicious ceremony and ritual. Shri Ganpati Bappa removes obstacles and bestows wisdom and prosperity upon all devotees.</p>
-        <p style="margin-top: 10px;"><strong>Special Days &amp; Seva:</strong> Sankashti Chaturthi, Vinayaka Chaturthi, and Ganeshotsav.</p>
-      </div>
-    </div>
-
-    <div class="two-col card">
-      <div class="photo-placeholder"><div class="icon">🦚 📸</div><strong>[DSLR Portrait: Shri Kartikeya Swami]</strong><span>Outer Sanctum</span></div>
-      <div>
-        <h3>4. Shri Kartikeya Swami</h3>
-        <p>Elder son of Lord Shiva and Mata Parvati, Shri Kartikeya Swami symbolizes courage, spiritual discipline, knowledge, and triumph over negativity.</p>
-        <p style="margin-top: 10px;"><strong>Special Days &amp; Seva:</strong> Skanda Sashti and Tuesday prayers.</p>
-      </div>
-    </div>
-
-    <div class="two-col card">
-      <div class="photo-placeholder"><div class="icon">🦁 📸</div><strong>[DSLR Portrait: Maa Durga]</strong><span>Outer Sanctum</span></div>
-      <div>
-        <h3>5. Maa Durga</h3>
-        <p>The supreme manifestation of Adi Shakti, Maa Durga protects devotees from all adversities and inspires strength, righteousness, and fearlessness.</p>
-        <p style="margin-top: 10px;"><strong>Special Days &amp; Seva:</strong> Sharad &amp; Chaitra Navratri, Durga Ashtami Havan, and Fridays.</p>
-      </div>
-    </div>
-
-    <div class="two-col card">
-      <div class="photo-placeholder"><div class="icon">🚩 📸</div><strong>[DSLR Portrait: Shri Hanuman Ji]</strong><span>Outer Sanctum</span></div>
-      <div>
-        <h3>6. Shri Hanuman Ji</h3>
-        <p>The eternal symbol of selfless bhakti, strength, and service to Lord Rama. Devotees gather at the mandir every Saturday for Hanuman Chalisa and monthly Sundarkand.</p>
-        <p style="margin-top: 10px;"><strong>Monthly Tradition:</strong> Collective <strong>Sundarkand Path on the Last Saturday of Every Month</strong>, plus Hanuman Jayanti celebrations.</p>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <p><strong>© 2026 Brooklyn Sarveshwar Charitable Trust</strong></p>
-    <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
-    <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
-  </footer>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
