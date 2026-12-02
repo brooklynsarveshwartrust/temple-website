@@ -76,7 +76,7 @@
     <div class="card">
       <h3>🚩 Monthly Shri Hanuman Ji Sundarkand Path</h3>
       <p style="margin-bottom: 8px;"><strong>Recurring Schedule:</strong> Last Saturday of every month</p>
-      <p style="margin-bottom: 8px;"><strong>Next Scheduled Date:</strong> Saturday, December 26, 2026 (followed by Saturday, January 30, 2027)</p>
+      <p style="margin-bottom: 8px;"><strong>Next Scheduled Date:</strong> <span id="pageSundarkandDate">Last Saturday of This Month</span></p>
       <p style="margin-bottom: 8px;"><strong>Evening Program:</strong> 5:30 PM Sankalp &amp; Hanuman Chalisa → 6:00 PM Sampoorna Sundarkand Path → 7:45 PM Maha Aarti &amp; Mahaprasad.</p>
       <p style="font-size: 14px; color: var(--text-muted);">*Families wishing to sponsor monthly Sundarkand Prasad or floral decoration may contact the Temple Seva Samiti.</p>
     </div>
@@ -105,5 +105,27 @@
     <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
     <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
   </footer>
+    <script>
+    function getNextLastSaturday() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      function lastSaturdayOfMonth(year, month) {
+        const lastDay = new Date(year, month + 1, 0);
+        const diff = (lastDay.getDay() + 1) % 7;
+        return new Date(year, month, lastDay.getDate() - diff);
+      }
+      let target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth());
+      if (target < today) {
+        target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth() + 1);
+      }
+      return target.toLocaleDateString('en-IN', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+    document.getElementById('pageSundarkandDate').textContent = getNextLastSaturday();
+  </script>
 </body>
 </html>
