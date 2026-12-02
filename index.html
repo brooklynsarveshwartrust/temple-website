@@ -55,11 +55,12 @@
     </div>
   </header>
 
-  <div class="ticker-wrap">
+    <div class="ticker-wrap">
     <marquee behavior="scroll" direction="left" scrollamount="5">
-      🚩 || जय श्री राम || Next Shri Hanuman Ji Sundarkand Path: Saturday, December 26, 2026 (Last Saturday of Every Month) | Venue: Brooklyn Sarveshwar Shivalay, Pride World City, Charholi | Followed by Maha Aarti &amp; Mahaprasad 🙏
+      🚩 || जय श्री राम || Next Shri Hanuman Ji Sundarkand Path: <span id="tickerSundarkandDate">Last Saturday of This Month</span> (Last Saturday of Every Month) | Venue: Brooklyn Sarveshwar Shivalay, Pride World City, Charholi | Followed by Maha Aarti &amp; Mahaprasad 🙏
     </marquee>
   </div>
+
 
   <main>
     <div class="photo-placeholder hero-photo">
@@ -96,7 +97,7 @@
       <div class="card">
         <h3>🚩 Monthly Sundarkand</h3>
         <p><strong>When:</strong> Last Saturday of Every Month</p>
-        <p><strong>Next Date:</strong> Saturday, Dec 26, 2026</p>
+        <p><strong>Next Date:</strong> <span id="cardSundarkandDate">Last Saturday of This Month</span></p>
       </div>
     </div>
 
@@ -118,5 +119,33 @@
     <p>Brooklyn Sarveshwar Shivalay, Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105</p>
     <p style="margin-top: 6px;">Official Email: admin@sarveshwarshivalaybrooklyn.org</p>
   </footer>
+    <script>
+    function getNextLastSaturday() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      function lastSaturdayOfMonth(year, month) {
+        const lastDay = new Date(year, month + 1, 0);
+        const diff = (lastDay.getDay() + 1) % 7;
+        return new Date(year, month, lastDay.getDate() - diff);
+      }
+
+      let target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth());
+      if (target < today) {
+        target = lastSaturdayOfMonth(today.getFullYear(), today.getMonth() + 1);
+      }
+
+      return target.toLocaleDateString('en-IN', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    const nextDateText = getNextLastSaturday();
+    document.getElementById('tickerSundarkandDate').textContent = nextDateText;
+    document.getElementById('cardSundarkandDate').textContent = nextDateText;
+  </script>
 </body>
 </html>
