@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-200 -200 400 400">
+  <defs>
+    <path id="p" d="M0-62C22-92 22-132 0-168C-22-132-22-92 0-62Z"/>
+    <path id="q" d="M0-32C11-44 11-54 0-62C-11-54-11-44 0-32Z"/>
+    <circle id="d" cx="0" cy="-180" r="3"/>
+  </defs>
+  <g fill="none" stroke="#d4af37" stroke-width="1.2">
+    <circle r="192"/>
+    <circle r="174" stroke-dasharray="3 6"/>
+    <circle r="122"/>
+    <circle r="62"/>
+    <circle r="32"/>
+    <circle r="14"/>
+    <use xlink:href="#p"/><use xlink:href="#p" transform="rotate(22.5)"/><use xlink:href="#p" transform="rotate(45)"/><use xlink:href="#p" transform="rotate(67.5)"/>
+    <use xlink:href="#p" transform="rotate(90)"/><use xlink:href="#p" transform="rotate(112.5)"/><use xlink:href="#p" transform="rotate(135)"/><use xlink:href="#p" transform="rotate(157.5)"/>
+    <use xlink:href="#p" transform="rotate(180)"/><use xlink:href="#p" transform="rotate(202.5)"/><use xlink:href="#p" transform="rotate(225)"/><use xlink:href="#p" transform="rotate(247.5)"/>
+    <use xlink:href="#p" transform="rotate(270)"/><use xlink:href="#p" transform="rotate(292.5)"/><use xlink:href="#p" transform="rotate(315)"/><use xlink:href="#p" transform="rotate(337.5)"/>
+    <use xlink:href="#q"/><use xlink:href="#q" transform="rotate(45)"/><use xlink:href="#q" transform="rotate(90)"/><use xlink:href="#q" transform="rotate(135)"/>
+    <use xlink:href="#q" transform="rotate(180)"/><use xlink:href="#q" transform="rotate(225)"/><use xlink:href="#q" transform="rotate(270)"/><use xlink:href="#q" transform="rotate(315)"/>
+  </g>
+  <g fill="#d4af37">
+    <use xlink:href="#d"/><use xlink:href="#d" transform="rotate(30)"/><use xlink:href="#d" transform="rotate(60)"/><use xlink:href="#d" transform="rotate(90)"/>
+    <use xlink:href="#d" transform="rotate(120)"/><use xlink:href="#d" transform="rotate(150)"/><use xlink:href="#d" transform="rotate(180)"/><use xlink:href="#d" transform="rotate(210)"/>
+    <use xlink:href="#d" transform="rotate(240)"/><use xlink:href="#d" transform="rotate(270)"/><use xlink:href="#d" transform="rotate(300)"/><use xlink:href="#d" transform="rotate(330)"/>
+  </g>
+</svg>
