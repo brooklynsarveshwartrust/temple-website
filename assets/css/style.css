@@ -171,8 +171,8 @@ p + p { margin-top: .8em; }
 .header-tools { display: flex; align-items: center; gap: 10px; }
 .lang-switch { display: inline-flex; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 3px; }
 .lang-switch button {
-  border: 0; background: transparent; color: #ffe0b2; font-weight: 700; font-size: .82rem;
-  padding: 5px 10px; border-radius: 999px; line-height: 1.2;
+  border: 0; background: transparent; color: #ffe0b2; font-weight: 700; font-size: .85rem;
+  padding: 5px 12px; white-space: nowrap; border-radius: 999px; line-height: 1.2;
 }
 .lang-switch button[aria-pressed="true"] { background: var(--gold); color: var(--maroon-deep); }
 .nav-toggle {
@@ -651,7 +651,6 @@ fieldset.field { border: 0; }
   .brand img { width: 40px; height: 40px; }
   .brand__name { font-size: 1.1rem; }
   .brand__tag { display: none; }
-  .lang-switch button { padding: 5px 8px; }
   .grid-2, .grid-3, .grid-4, .schedule, .form-grid { grid-template-columns: 1fr; }
   .info-strip { margin-top: -40px; }
   .deity-grid { grid-template-columns: repeat(2, 1fr); }
@@ -680,8 +679,15 @@ fieldset.field { border: 0; }
   .brand img { width: 34px; height: 34px; }
   .brand__name { font-size: 1rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .header-inner { gap: 8px; }
-  .lang-switch button { padding: 4px 7px; font-size: .78rem; }
   .nav-toggle { width: 40px; height: 40px; }
+}
+/* Phones: language switch gets its own row under the logo so full names fit */
+@media (max-width: 600px) {
+  .header-inner { flex-wrap: wrap; row-gap: 0; }
+  .header-tools { display: contents; }
+  .nav-toggle { order: 2; margin-left: auto; }
+  .lang-switch { order: 3; flex: 1 0 100%; justify-content: center; margin: 0 0 10px; background: rgba(0,0,0,.18); }
+  .lang-switch button { flex: 1; font-size: .9rem; padding: 6px 8px; }
 }
 @media (max-width: 380px) {
   .amount-grid { grid-template-columns: repeat(2, 1fr); }
