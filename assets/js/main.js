@@ -14,9 +14,9 @@
   var TZ = "Asia/Kolkata";
   var LOCALES = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
   var LANGS = [
-    { code: "en", label: "EN" },
-    { code: "hi", label: "हिं" },
-    { code: "mr", label: "मरा" }
+    { code: "en", label: "English" },
+    { code: "hi", label: "हिंदी" },
+    { code: "mr", label: "मराठी" }
   ];
   var NAV = [
     { id: "home", href: "index.html", key: "nav.home" },
