@@ -21,6 +21,7 @@
   var NAV = [
     { id: "home", href: "index.html", key: "nav.home" },
     { id: "history", href: "history.html", key: "nav.history" },
+    { id: "members", href: "members.html", key: "nav.members" },
     { id: "deities", href: "deities.html", key: "nav.deities" },
     { id: "timings", href: "timings.html", key: "nav.timings" },
     { id: "gallery", href: "gallery.html", key: "nav.gallery" },
@@ -612,6 +613,28 @@
   on("donate-80g", function (el) { el.hidden = !(S.donation && S.donation.has80G); });
 
   // Contact details
+  // Trust members
+  function memberCard(m, big) {
+    var avatar = m.photo
+      ? '<img src="' + esc(m.photo) + '" alt="' + esc(pick(m.name) || tr("role." + m.role)) + '" loading="lazy">'
+      : '<span class="member__om" aria-hidden="true">ॐ</span>';
+    var name = pick(m.name);
+    return '<article class="member' + (big ? " member--lead" : "") + ' reveal">' +
+      '<div class="member__avatar">' + avatar + "</div>" +
+      '<span class="member__role">' + esc(tr("role." + m.role)) + "</span>" +
+      '<h3 class="member__name' + (name ? "" : " is-empty") + '">' + (name ? esc(name) : "&nbsp;") + "</h3>" +
+    "</article>";
+  }
+  on("members-lead", function (el) {
+    el.innerHTML = (S.members || []).filter(function (m) { return m.role !== "member"; }).map(function (m) { return memberCard(m, true); }).join("");
+    observeReveal(el);
+  });
+  on("members-list", function (el) {
+    el.innerHTML = (S.members || []).filter(function (m) { return m.role === "member"; }).map(function (m) { return memberCard(m, false); }).join("");
+    observeReveal(el);
+  });
+  on("members-count", function (el) { el.textContent = String((S.members || []).length); });
+
   on("contact-list", function (el) {
     var items = [
       ["📍", tr("contact.address"), esc(pick(S.address))],

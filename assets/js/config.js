@@ -165,6 +165,27 @@ window.SITE = {
     has80G: false
   },
 
+  /* ---------- Trust members (members.html) ----------
+     Type each person's name between the quotes. role: "president" | "secretary" | "treasurer" | "member".
+     photo (optional): a file in /images, e.g. "images/member-president.jpg". Leave "" to show the Om emblem. */
+  members: [
+    { role: "president", name: "", photo: "" },
+    { role: "secretary", name: "", photo: "" },
+    { role: "treasurer", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" },
+    { role: "member", name: "", photo: "" }
+  ],
+
   /* ---------- Seva Samiti registration ----------
      The Trust's Google Form (its answers are saved in the Form's linked Google Sheet).
      Paste the form's normal link ending in /viewform. */
