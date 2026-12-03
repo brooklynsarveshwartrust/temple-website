@@ -601,19 +601,10 @@
       el.innerHTML = '<p class="notice notice--info">⏳ ' + esc(tr("donate.soon")) + "</p>";
     }
   });
-  on("donate-bank", function (el) {
-    var b = (S.donation || {}).bank || {};
-    var rows = [["bank.name", b.accountName], ["bank.bank", b.bankName], ["bank.acc", b.accountNumber], ["bank.ifsc", b.ifsc], ["bank.branch", b.branch]];
-    el.innerHTML = rows.map(function (r) {
-      var val = r[1] ? esc(r[1]) : "<em class='muted'>" + esc(tr("comingSoon")) + "</em>";
-      var copy = r[1] && (r[0] === "bank.acc" || r[0] === "bank.ifsc") ? '<button class="copy-btn" type="button" data-copy="' + esc(r[1]) + '">' + esc(tr("cta.copy")) + "</button>" : "";
-      return '<div class="kv__row"><span>' + esc(tr(r[0])) + "</span><strong>" + val + "</strong>" + copy + "</div>";
-    }).join("");
-  });
   on("donate-80g", function (el) { el.hidden = !(S.donation && S.donation.has80G); });
 
   // Contact details
-  // Trust members
+  // Samiti members
   function memberCard(m, big) {
     var avatar = m.photo
       ? '<img src="' + esc(m.photo) + '" alt="' + esc(pick(m.name) || tr("role." + m.role)) + '" loading="lazy">'

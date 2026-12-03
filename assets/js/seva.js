@@ -1,4 +1,4 @@
-/* Seva Samiti: residency gate, then show the Trust's Google Form (responses go to its linked Google Sheet). */
+/* Seva Samiti: residency gate, then show the Samiti's Google Form (responses go to its linked Google Sheet). */
 (function () {
   "use strict";
   var cfg = (window.SITE && window.SITE.seva) || {};

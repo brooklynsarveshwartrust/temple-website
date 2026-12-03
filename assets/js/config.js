@@ -10,7 +10,7 @@ window.SITE = {
 
   /* ---------- Basic details ---------- */
   name: { en: "Brooklyn Sarveshwar Shivalay", hi: "ब्रुकलिन सर्वेश्वर शिवालय", mr: "ब्रुकलिन सर्वेश्वर शिवालय" },
-  trust: { en: "Brooklyn Sarveshwar Charitable Trust", hi: "ब्रुकलिन सर्वेश्वर चैरिटेबल ट्रस्ट", mr: "ब्रुकलिन सर्वेश्वर चॅरिटेबल ट्रस्ट" },
+  trust: { en: "Brooklyn Sarveshwar Samiti", hi: "ब्रुकलिन सर्वेश्वर समिति", mr: "ब्रुकलिन सर्वेश्वर समिती" },
   address: {
     en: "Brooklyn Society, Pride World City, Charholi Budruk, Pune – 412105, Maharashtra",
     hi: "ब्रुकलिन सोसाइटी, प्राइड वर्ल्ड सिटी, चर्होली बुद्रुक, पुणे – 412105, महाराष्ट्र",
@@ -151,21 +151,14 @@ window.SITE = {
 
   /* ---------- Donations ---------- */
   donation: {
-    // UPI ID such as "brooklyntrust@sbi". Leave "" while the bank account is being opened.
+    // UPI ID such as "brooklynsamiti@sbi". Leave "" until it is ready. (Only the UPI scanner is shown — no bank details.)
     upiId: "",
-    upiName: "Brooklyn Sarveshwar Charitable Trust",
-    bank: {
-      accountName: "Brooklyn Sarveshwar Charitable Trust",
-      bankName: "",      // e.g. "State Bank of India"
-      accountNumber: "",
-      ifsc: "",
-      branch: "Charholi, Pune"
-    },
-    // Set to true once the trust has 80G approval, to show the tax-benefit note.
+    upiName: "Brooklyn Sarveshwar Samiti",
+    // Set to true once the Samiti has 80G approval, to show the tax-benefit note.
     has80G: false
   },
 
-  /* ---------- Trust members (members.html) ----------
+  /* ---------- Samiti members (members.html) ----------
      Type each person's name between the quotes. role: "president" | "secretary" | "treasurer" | "member".
      photo (optional): a file in /images, e.g. "images/member-president.jpg". Leave "" to show the Om emblem. */
   members: [
@@ -187,7 +180,7 @@ window.SITE = {
   ],
 
   /* ---------- Seva Samiti registration ----------
-     The Trust's Google Form (its answers are saved in the Form's linked Google Sheet).
+     The Samiti's Google Form (its answers are saved in the Form's linked Google Sheet).
      Paste the form's normal link ending in /viewform. */
   seva: {
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScCHWekrAeb97YitKpHxojbgT7mi2muznLiE99AbiCaRpiWag/viewform"
