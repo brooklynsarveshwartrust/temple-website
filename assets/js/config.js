@@ -25,7 +25,7 @@ window.SITE = {
 
   /* ---------- Social links (leave "" to hide an icon) ---------- */
   social: {
-    youtube: "",      // e.g. "https://www.youtube.com/@yourchannel"
+    youtube: "https://www.youtube.com/@SarveshwarShivalayBrooklyn",
     instagram: "",
     facebook: "",
     whatsappChannel: ""
