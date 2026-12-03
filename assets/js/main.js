@@ -193,7 +193,7 @@
     return '' +
       '<div class="container footer-grid">' +
         "<div>" +
-          '<div class="footer-brand"><img src="assets/img/logo.svg" alt="" width="54" height="54"><strong>' + esc(pick(S.name)) + "</strong></div>" +
+          '<div class="footer-brand"><img src="assets/img/logo-badge.png" alt="Sarveshwar Shivalay Brooklyn" width="110" height="110"><strong>' + esc(pick(S.name)) + "</strong></div>" +
           '<p class="small">' + esc(tr("footer.about")) + "</p>" +
           (socials ? '<div class="socials">' + socials + "</div>" : "") +
         "</div>" +
