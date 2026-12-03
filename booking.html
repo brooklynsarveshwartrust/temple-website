@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Puja | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Book Mahabhishek, sponsor the Daily Shringar or the monthly Sundarkand Prasad at Brooklyn Sarveshwar Shivalay, Pride World City, Charholi, Pune.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Book a Puja | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="booking" data-title-key="bk.h1">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/shiv-sarveshwar.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.booking">Book Puja</span></p>
+      <h1 data-i18n="bk.h1">Book a Puja or Seva</h1>
+      <p data-i18n="bk.lead">Offer Mahabhishek to Shri Sarveshwar Mahadev, or sponsor the Daily Shringar or the monthly Sundarkand Prasad for your family's special day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 1000px;">
+
+      <!-- Step 1: choose the seva -->
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="bk.step1">Step 1 · Choose seva</span>
+        <h2 data-i18n="bk.chooseT">What would you like to offer?</h2>
+        <div class="ornament"><span>🔱</span></div>
+      </div>
+      <div class="seva-pick" id="seva-pick" role="radiogroup" aria-label="Seva">
+        <button type="button" class="seva-opt" role="radio" data-seva="mahabhishek" aria-checked="false">
+          <span class="seva-opt__icon" aria-hidden="true">🔱</span>
+          <strong data-i18n="seva.mahabhishek">Mahabhishek</strong>
+          <span class="small muted" data-i18n="seva.mahabhishekD">8:00 AM & 5:00 PM daily · 8:00 AM only on Mondays and Sundarkand day</span>
+        </button>
+        <button type="button" class="seva-opt" role="radio" data-seva="shringar" aria-checked="false">
+          <span class="seva-opt__icon" aria-hidden="true">🌸</span>
+          <strong data-i18n="seva.shringar">Daily Shringar</strong>
+          <span class="small muted" data-i18n="seva.shringarD">Flower shringar of Mahadev for one day · one family per day</span>
+        </button>
+        <button type="button" class="seva-opt" role="radio" data-seva="prasad" aria-checked="false">
+          <span class="seva-opt__icon" aria-hidden="true">🚩</span>
+          <strong data-i18n="seva.prasad">Sundarkand Prasad</strong>
+          <span class="small muted" data-i18n="seva.prasadD">Mahaprasad after the monthly Sundarkand · last Saturday of the month</span>
+        </button>
+      </div>
+
+      <!-- Booking card -->
+      <div class="form-card mt-4" id="bk-card">
+        <div id="bk-offline" class="notice notice--info center" hidden>
+          <p data-i18n="bk.offline">Online booking is being set up. Meanwhile, please book with the Samiti on WhatsApp.</p>
+          <div class="btn-row btn-row--center mt-2"><a class="btn" id="bk-offline-wa" href="#" target="_blank" rel="noopener">💬 <span data-i18n="bk.waBook">Book on WhatsApp</span></a></div>
+        </div>
+
+        <div id="bk-flow">
+          <h3 class="bk-title"><span class="eyebrow" data-i18n="bk.step2">Step 2 · Choose date</span></h3>
+          <div class="cal-legend small" aria-hidden="true">
+            <span><i class="lg lg--free"></i><span data-i18n="cal.free">Available</span></span>
+            <span><i class="lg lg--part"></i><span data-i18n="cal.part">1 slot left</span></span>
+            <span><i class="lg lg--full"></i><span data-i18n="cal.full">Booked</span></span>
+            <span><i class="lg lg--off"></i><span data-i18n="cal.off">Not available</span></span>
+          </div>
+          <div class="cal" id="cal" aria-live="polite"></div>
+
+          <div id="slot-wrap" hidden>
+            <h3 class="bk-title mt-3"><span class="eyebrow" data-i18n="bk.step3">Step 3 · Choose time</span></h3>
+            <div class="slot-pick" id="slot-pick" role="radiogroup"></div>
+          </div>
+
+          <form id="bk-form" class="mt-3" novalidate hidden>
+            <h3 class="bk-title"><span class="eyebrow" data-i18n="bk.step4">Your details</span></h3>
+            <p class="notice notice--ok" id="bk-summary"></p>
+            <div class="form-grid mt-2">
+              <div class="field full">
+                <label for="b-name"><span data-i18n="form.name">Full name</span> <span class="req">*</span></label>
+                <input id="b-name" name="fullname" autocomplete="name" required maxlength="80">
+                <p class="field__error" data-i18n="err.name">Please enter your full name.</p>
+              </div>
+              <div class="field">
+                <label for="b-mobile"><span data-i18n="form.mobile">Mobile number</span> <span class="req">*</span></label>
+                <input id="b-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="98XXXXXXXX">
+                <p class="field__error" data-i18n="err.mobile">Please enter a valid 10-digit mobile number.</p>
+              </div>
+              <div class="field">
+                <label for="b-email" data-i18n="form.email">Email (optional)</label>
+                <input id="b-email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com">
+                <p class="field__error" data-i18n="err.email">Please check your email address.</p>
+              </div>
+              <div class="field">
+                <label for="b-occasion" data-i18n="bk.occasion">Occasion</label>
+                <select id="b-occasion" name="occasion">
+                  <option value="" data-i18n="occ.none">— Select —</option>
+                  <option value="Birthday" data-i18n="occ.birthday">Birthday</option>
+                  <option value="Wedding anniversary" data-i18n="occ.anniv">Wedding anniversary</option>
+                  <option value="Punyasmaran (remembrance)" data-i18n="occ.remember">Punyasmaran (remembrance)</option>
+                  <option value="Griha pravesh" data-i18n="occ.griha">Griha pravesh</option>
+                  <option value="Special prayer" data-i18n="occ.prayer">Special prayer / sankalp</option>
+                  <option value="Other" data-i18n="occ.other">Other</option>
+                </select>
+              </div>
+              <div class="field" id="occ-other-wrap" hidden>
+                <label for="b-occ-other" data-i18n="bk.occOther">Please specify</label>
+                <input id="b-occ-other" name="occOther" maxlength="80">
+              </div>
+              <fieldset class="field full">
+                <legend data-i18n="bk.where">Where do you live?</legend>
+                <div class="check-grid" style="grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));">
+                  <label class="check"><input type="radio" name="res" value="society" checked> <span data-i18n="bk.resYes">Brooklyn Society resident</span></label>
+                  <label class="check"><input type="radio" name="res" value="outside"> <span data-i18n="bk.resNo">Outside the society</span></label>
+                </div>
+              </fieldset>
+              <div class="field full" id="place-society">
+                <label for="b-flat"><span data-i18n="bk.flat">Wing & flat number</span> <span class="req">*</span></label>
+                <input id="b-flat" name="flat" maxlength="20" placeholder="B-1204">
+                <p class="field__error" data-i18n="err.flat">Please enter your flat number.</p>
+              </div>
+              <div class="field full" id="place-outside" hidden>
+                <label for="b-city"><span data-i18n="bk.city">Area / city</span> <span class="req">*</span></label>
+                <input id="b-city" name="city" maxlength="60" data-i18n-ph="bk.cityPh" placeholder="e.g. Moshi, Pune">
+                <p class="field__error" data-i18n="err.city">Please enter your area or city.</p>
+              </div>
+              <div class="field full" id="showname-wrap" hidden>
+                <label class="check" style="font-weight:500; color: var(--text);"><input type="checkbox" name="showName"> <span data-i18n="bk.showName">Show our family name on the website on that day (e.g. “Today's Shringar offered by the Patil family”)</span></label>
+              </div>
+              <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field full">
+                <label class="check" style="font-weight:500; color: var(--text);"><input type="checkbox" name="agree" required> <span data-i18n="bk.agree">I understand: dakshina is paid at the temple, I will cancel at least 24 hours before if I cannot come, and a missed booking blocks my number from future bookings.</span></label>
+                <p class="field__error" data-i18n="err.consent">Please confirm to continue.</p>
+              </div>
+            </div>
+            <div class="notice notice--err" id="bk-error" hidden></div>
+            <button class="btn btn--block mt-3" type="submit" id="bk-submit" data-i18n="bk.submit">🙏 Confirm Booking</button>
+          </form>
+        </div>
+
+        <div class="success-panel" id="bk-success" hidden tabindex="-1">
+          <div class="big" aria-hidden="true">🙏</div>
+          <h3 data-i18n="bk.okT">Your booking is confirmed!</h3>
+          <p class="mt-1"><span data-i18n="bk.okNo">Booking number:</span> <span class="ref-id" id="bk-ref"></span></p>
+          <p class="mt-1" id="bk-ok-when"></p>
+          <p class="small muted mt-1" data-i18n="bk.okKeep">Please keep this booking number (take a screenshot) — you will need it to cancel. Dakshina is paid at the temple.</p>
+          <p class="notice notice--info mt-2" id="bk-ok-samagri" hidden data-i18n="bk.okSamagri">Please bring the samagri listed below on the day.</p>
+          <div class="btn-row btn-row--center mt-3">
+            <a class="btn btn--gold" id="bk-ok-cal" href="#" target="_blank" rel="noopener" data-i18n="cta.addCalIcon">📅 Add to Google Calendar</a>
+            <a class="btn btn--ghost" id="bk-ok-wa" href="#" target="_blank" rel="noopener">💬 <span data-i18n="bk.okWa">Send to Samiti on WhatsApp</span></a>
+            <button class="btn btn--ghost" type="button" id="bk-again" data-i18n="bk.again">Book another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dakshina, samagri, rules -->
+  <section class="section section--sand section--mandala">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card card--top reveal">
+          <div class="card__icon" aria-hidden="true">🪔</div>
+          <h3 data-i18n="bk.dakT">Dakshina</h3>
+          <p class="muted" id="bk-dakshina"></p>
+        </div>
+        <div class="card card--top reveal reveal-d1" id="samagri">
+          <div class="card__icon" aria-hidden="true">🧺</div>
+          <h3 data-i18n="bk.samT">Samagri to bring (Mahabhishek)</h3>
+          <ul class="samagri-list" id="samagri-list"></ul>
+        </div>
+        <div class="card card--top reveal reveal-d2">
+          <div class="card__icon" aria-hidden="true">📜</div>
+          <h3 data-i18n="bk.rulesT">Booking rules</h3>
+          <ul class="rules-list">
+            <li data-i18n="rule.1">Open to all devotees.</li>
+            <li data-i18n="rule.2">Book up to 30 days ahead; booking closes at 8 PM the evening before.</li>
+            <li data-i18n="rule.3">Dakshina is paid at the temple.</li>
+            <li data-i18n="rule.4">Cancel at least 24 hours before — online below or on WhatsApp.</li>
+            <li data-i18n="rule.5">If a booking is missed without cancelling, the mobile number is blocked. Please contact the Samiti to restore it.</li>
+            <li data-i18n="rule.6">On some festival days bookings are closed by the Samiti.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cancel -->
+  <section class="section" id="cancel">
+    <div class="container" style="max-width: 760px;">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="cx.eyebrow">Can't make it?</span>
+        <h2 data-i18n="cx.title">Cancel a booking</h2>
+        <div class="ornament"><span>❖</span></div>
+        <p data-i18n="cx.lead">Cancellation is possible up to 24 hours before your slot. Within 24 hours, please contact the Samiti.</p>
+      </div>
+      <form class="form-card" id="cx-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cx-id" data-i18n="cx.id">Booking number</label>
+            <input id="cx-id" name="bookingId" required maxlength="10" placeholder="BK-0001" autocapitalize="characters">
+            <p class="field__error" data-i18n="err.cxId">Please enter your booking number.</p>
+          </div>
+          <div class="field">
+            <label for="cx-mobile" data-i18n="cx.mobile">Mobile number used for booking</label>
+            <input id="cx-mobile" name="mobile" type="tel" inputmode="numeric" required maxlength="14" placeholder="98XXXXXXXX">
+            <p class="field__error" data-i18n="err.mobile">Please enter a valid 10-digit mobile number.</p>
+          </div>
+        </div>
+        <div class="notice" id="cx-result" hidden></div>
+        <div class="btn-row mt-3">
+          <button class="btn" type="submit" id="cx-submit" data-i18n="cx.submit">Cancel Booking</button>
+          <a class="btn btn--ghost" data-wa data-wa-text="Pranam! I would like to cancel / change my booking. Booking number: " href="#">💬 <span data-i18n="cx.wa">Contact Samiti on WhatsApp</span></a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/booking.js"></script>
+</body>
+</html>
