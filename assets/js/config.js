@@ -162,21 +162,21 @@ window.SITE = {
      Type each person's name between the quotes. role: "president" | "secretary" | "treasurer" | "member".
      photo (optional): a file in /images, e.g. "images/member-president.jpg". Leave "" to show the Om emblem. */
   members: [
-    { role: "president", name: "Ashok Shinde", photo: "" },
-    { role: "secretary", name: "Priytam Shukla", photo: "" },
-    { role: "treasurer", name: "Bharat Bushan Koul", photo: "" },
-    { role: "member", name: "Alka Singh", photo: "" },
-    { role: "member", name: "Arunendra Chaturvedi", photo: "" },
-    { role: "member", name: "Bhavani Sharan Singh", photo: "" },
-    { role: "member", name: "Dipti Mandar Kulkarni", photo: "" },
-    { role: "member", name: "Krishna Kumar Jaiswal", photo: "" },
-    { role: "member", name: "Mallika Mishra", photo: "" },
-    { role: "member", name: "Nitu Singh", photo: "" },
-    { role: "member", name: "Ravendra Singh Karwal", photo: "" },
-    { role: "member", name: "Sanjay Singh Chauhan", photo: "" },
-    { role: "member", name: "Sunil R Poptani", photo: "" },
-    { role: "member", name: "Umesh Chandra Rai", photo: "" },
-    { role: "member", name: "Vijay Jaisingh Pawar", photo: "" }
+    { role: "president", name: "Mr. Ashok Shinde", photo: "" },
+    { role: "secretary", name: "Mr. Priytam Shukla", photo: "" },
+    { role: "treasurer", name: "Mr. Bharat Bushan Koul", photo: "" },
+    { role: "member", name: "Mrs. Alka Singh", photo: "" },
+    { role: "member", name: "Mr. Arunendra Chaturvedi", photo: "" },
+    { role: "member", name: "Mr. Bhavani Sharan Singh", photo: "" },
+    { role: "member", name: "Mrs. Dipti Mandar Kulkarni", photo: "" },
+    { role: "member", name: "Mr. Krishna Kumar Jaiswal", photo: "" },
+    { role: "member", name: "Mrs. Mallika Mishra", photo: "" },
+    { role: "member", name: "Mrs. Nitu Singh", photo: "" },
+    { role: "member", name: "Mr. Ravendra Singh Karwal", photo: "" },
+    { role: "member", name: "Mr. Sanjay Singh Chauhan", photo: "" },
+    { role: "member", name: "Mr. Sunil R Poptani", photo: "" },
+    { role: "member", name: "Mr. Umesh Chandra Rai", photo: "" },
+    { role: "member", name: "Mr. Vijay Jaisingh Pawar", photo: "" }
   ],
 
   /* ---------- Puja booking & sponsorship (booking.html) ----------
