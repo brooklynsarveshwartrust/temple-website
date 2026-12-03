@@ -567,7 +567,7 @@ fieldset.field { border: 0; }
 .contact-list .ci { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--gold-pale); font-size: 1.3rem; }
 .contact-list strong { display: block; color: var(--maroon); }
 
-/* ---------- Trust members ---------- */
+/* ---------- Samiti members ---------- */
 .member-lead { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
 .member-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .member {
