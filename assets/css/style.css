@@ -674,7 +674,7 @@ fieldset.field { border: 0; }
 .site-footer a:hover { color: #fff; }
 .site-footer ul { list-style: none; display: grid; gap: 6px; }
 .footer-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
-.footer-brand img { width: 54px; height: 54px; }
+.footer-brand img { width: 110px; height: 110px; flex: none; filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); }
 .footer-brand strong { font-family: var(--font-head); color: #fff; font-size: 1.4rem; line-height: 1.15; }
 .socials { display: flex; gap: 10px; margin-top: 16px; }
 .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(243,215,122,.4); font-size: 1.1rem; }
