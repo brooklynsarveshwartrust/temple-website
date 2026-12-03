@@ -28,6 +28,7 @@
     { id: "videos", href: "videos.html", key: "nav.videos" },
     { id: "aarti", href: "aarti.html", key: "nav.aarti" },
     { id: "seva", href: "seva.html", key: "nav.seva" },
+    { id: "booking", href: "booking.html", key: "nav.booking" },
     { id: "contact", href: "contact.html", key: "nav.contact" }
   ];
 
@@ -366,7 +367,9 @@
   var cdTimer = null;
   on("countdown", function (el) {
     var mode = el.getAttribute("data-mode") || "any";
-    var ev = mode === "sundarkand" ? nextSundarkand() : upcomingEvents(true)[0];
+    var ev = mode === "sundarkand" ? nextSundarkand()
+      : mode.indexOf("date:") === 0 ? (S.festivals || []).filter(function (f) { return f.date === mode.slice(5); })[0]
+      : upcomingEvents(true)[0];
     if (!ev) { el.closest(".countdown-card") && (el.closest(".countdown-card").hidden = true); return; }
     var target = istDate(ev.date, ev.time || "06:00");
     var card = el.closest(".countdown-card") || document;
@@ -394,7 +397,7 @@
     var when = fmtDate(d, { weekday: "long" }) + (ev.time ? " · " + fmtTime(ev.time) : "");
     return '<article class="event reveal">' +
       '<div class="event__date" aria-hidden="true"><span class="event__day">' + day + '</span><span class="event__mon">' + esc(mon) + "</span></div>" +
-      "<div><h4>" + (ev.icon ? ev.icon + " " : "") + esc(pick(ev.name)) +
+      "<div><h4>" + (ev.icon ? ev.icon + " " : "") + (ev.page ? '<a href="' + esc(ev.page) + '">' + esc(pick(ev.name)) + " →</a>" : esc(pick(ev.name))) +
         (ev.recurring ? '<span class="badge">' + esc(tr("badge.monthly")) + "</span>" : "") +
         (ev.featured ? '<span class="badge badge--saffron">' + esc(tr("badge.major")) + "</span>" : "") + "</h4>" +
         '<p><span class="sr-only">' + esc(fmtDate(d)) + " — </span>" + esc(when) + " — " + esc(pick(ev.desc)) + "</p></div>" +
@@ -416,7 +419,7 @@
       var d = istDate(f.date, f.time || "06:00");
       var past = istDate(f.date, "23:59") < now;
       var cls = past ? "is-past" : (!nextMarked ? (nextMarked = true, "is-next") : "");
-      return '<tr class="' + cls + '"><td><strong>' + (f.icon || "") + " " + esc(pick(f.name)) + "</strong>" + (cls === "is-next" ? ' <span class="badge badge--saffron">' + esc(tr("badge.next")) + "</span>" : "") + "</td>" +
+      return '<tr class="' + cls + '"><td><strong>' + (f.icon || "") + " " + (f.page ? '<a href="' + esc(f.page) + '">' + esc(pick(f.name)) + " →</a>" : esc(pick(f.name))) + "</strong>" + (cls === "is-next" ? ' <span class="badge badge--saffron">' + esc(tr("badge.next")) + "</span>" : "") + "</td>" +
         "<td>" + esc(fmtDate(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })) + "</td>" +
         "<td>" + esc(pick(f.desc)) + "</td>" +
         "<td>" + (past ? "" : '<a class="copy-btn" target="_blank" rel="noopener" href="' + gcalLink(f) + '">📅 ' + esc(tr("cta.add")) + "</a>") + "</td></tr>";
@@ -546,6 +549,57 @@
     }).join("");
     var wrap = el.closest("[data-albums-wrap]"); if (wrap) wrap.hidden = !list.length;
   });
+  /* ---- Google Sheet back office (bookings / temple needs) ---- */
+  function bookingUrl() { return ((S.booking || {}).scriptUrl || "").trim(); }
+  function api(params) {
+    var u = bookingUrl(); if (!u) return Promise.reject(new Error("offline"));
+    var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    return fetch(u + (u.indexOf("?") < 0 ? "?" : "&") + q, { redirect: "follow" }).then(function (r) { return r.json(); });
+  }
+  function apiPost(data) {
+    var u = bookingUrl(); if (!u) return Promise.reject(new Error("offline"));
+    // text/plain avoids a CORS pre-flight, which Apps Script does not answer
+    return fetch(u, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow" })
+      .then(function (r) { return r.json(); });
+  }
+  // "Today's Shringar offered by …" (only when the family agreed to show their name)
+  var creditsCache = null;
+  on("shringar-credit", function (el) {
+    function paint(c) {
+      var name = c && c.credits && c.credits.shringar;
+      el.hidden = !name;
+      if (name) el.innerHTML = "🙏 " + esc(fmt(tr("credit.shringar"), { name: name }));
+    }
+    if (creditsCache) return paint(creditsCache);
+    if (!bookingUrl()) { el.hidden = true; return; }
+    api({ action: "credits" }).then(function (c) { creditsCache = c; paint(c); }).catch(function () { el.hidden = true; });
+  });
+
+  // Temple needs (Donate page): "Ask Samiti" or "✓ Sponsored" from the Google Sheet
+  var needsCache = null;
+  on("needs-list", function (el) {
+    var cats = ["safety", "comfort", "sound", "puja", "upkeep", "media"];
+    function paint(st) {
+      var items = (st && st.items) || {};
+      el.innerHTML = cats.map(function (c) {
+        var list = (S.needs || []).filter(function (n) { return n.cat === c; });
+        if (!list.length) return "";
+        return '<div class="needs-cat reveal"><h3 class="needs-cat__title">' + esc(tr("ncat." + c)) + '</h3><div class="needs-grid">' +
+          list.map(function (n) {
+            var it = items[n.code] || {}, done = String(it.status || "").toLowerCase() === "sponsored", nm = pick(n.name);
+            return '<div class="need' + (done ? " is-done" : "") + '"><span class="need__icon" aria-hidden="true">' + n.icon + "</span>" +
+              '<div class="need__body"><strong>' + esc(nm) + "</strong>" +
+              (done ? '<span class="need__done">✓ ' + esc(tr("needs.done")) + (it.by ? " — " + esc(it.by) : "") + "</span>"
+                    : '<a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="' + esc(waHref(fmt(tr("needs.waMsg"), { item: nm })) || "contact.html#contact") + '">💬 ' + esc(tr("needs.ask")) + "</a>") +
+              "</div></div>";
+          }).join("") + "</div></div>";
+      }).join("");
+      observeReveal(el);
+    }
+    paint(needsCache);
+    if (!needsCache && bookingUrl()) api({ action: "needs" }).then(function (d) { if (d && d.ok) { needsCache = d; paint(d); } }).catch(function () {});
+  });
+
   on("shringar-archive", function (el) {
     var a = (S.albums || [])[0];
     if (a && a.url) el.href = a.url; else el.hidden = true;
@@ -692,7 +746,8 @@
   /* ---------------- Public helpers for page scripts ---------------- */
   window.BSS = {
     get lang() { return lang; }, tr: tr, pick: pick, esc: esc, fmt: fmt, toast: function (m) { toast(m); },
-    fmtDate: fmtDate, fmtTime: fmtTime, observeReveal: observeReveal, waHref: waHref
+    fmtDate: fmtDate, fmtTime: fmtTime, observeReveal: observeReveal, waHref: waHref,
+    istDate: istDate, gcalLink: gcalLink, api: api, apiPost: apiPost, bookingUrl: bookingUrl
   };
 
   /* ---------------- Boot ---------------- */

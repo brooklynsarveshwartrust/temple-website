@@ -18,8 +18,8 @@ window.SITE = {
   },
   email: "admin@sarveshwarshivalaybrooklyn.org",
   // Phone / WhatsApp: digits only with country code, e.g. "919876543210". Leave "" to hide.
-  phone: "",
-  whatsapp: "",
+  phone: "919811911001",
+  whatsapp: "919811911001",
   // Google Maps search text used for the map and the "Directions" button.
   mapQuery: "Brooklyn Society, Pride World City, Charholi Budruk, Pune 412105",
 
@@ -73,7 +73,7 @@ window.SITE = {
       desc: { en: "Evening bhajan, Datta Janma kirtan & prasad", hi: "सायं भजन, दत्त जन्म कीर्तन व प्रसाद", mr: "सायं भजन, दत्त जन्म कीर्तन व प्रसाद" } },
     { date: "2027-01-14", time: "07:00", icon: "🪁", name: { en: "Makar Sankranti", hi: "मकर संक्रांति", mr: "मकर संक्रांत" },
       desc: { en: "Til-gul distribution & Haldi-Kumkum", hi: "तिल-गुड़ वितरण व हल्दी-कुमकुम", mr: "तिळगूळ वाटप व हळदी-कुंकू" } },
-    { date: "2027-03-06", time: "06:00", icon: "🔱", featured: true, name: { en: "Maha Shivaratri", hi: "महाशिवरात्रि", mr: "महाशिवरात्री" },
+    { date: "2027-03-06", time: "06:00", icon: "🔱", featured: true, page: "mahashivratri.html", name: { en: "Maha Shivaratri", hi: "महाशिवरात्रि", mr: "महाशिवरात्री" },
       desc: { en: "Day-long Rudrabhishek, special Shringar, Bhajan Sandhya & four prahar night puja", hi: "दिनभर रुद्राभिषेक, विशेष श्रृंगार, भजन संध्या व चार प्रहर रात्रि पूजा", mr: "दिवसभर रुद्राभिषेक, विशेष शृंगार, भजन संध्या व चार प्रहर रात्रीपूजा" } },
     { date: "2027-03-21", time: "19:00", icon: "🔥", name: { en: "Holika Dahan", hi: "होलिका दहन", mr: "होळी पूजन" },
       desc: { en: "Community Holika puja in the society", hi: "सोसाइटी में सामूहिक होलिका पूजन", mr: "सोसायटीत सामूहिक होळी पूजन" } },
@@ -177,6 +177,61 @@ window.SITE = {
     { role: "member", name: "", photo: "" },
     { role: "member", name: "", photo: "" },
     { role: "member", name: "", photo: "" }
+  ],
+
+  /* ---------- Puja booking & sponsorship (booking.html) ----------
+     scriptUrl: the Google Apps Script "Web app" link for the "Shivalay Bookings" Google Sheet
+     (see temple-plans/SETUP-GOOGLE-SHEET.md). While it is "", the page asks devotees to book on WhatsApp.
+     Slot rules, blocked dates and the 30-day window are controlled by the Google Sheet. */
+  booking: {
+    scriptUrl: "https://script.google.com/macros/s/AKfycbwKEyLeU7GAFKXlaX7l3OsYgp1cx70nI_ZDnBy05VBBLI7zAcb9lkSnyDwJwyvS-hdU/exec",
+    dakshina: { en: "As per Samiti — paid at the temple", hi: "समिति अनुसार — मंदिर में भुगतान", mr: "समितीनुसार — मंदिरात भरणा" }
+  },
+
+  /* Samagri the family brings for Mahabhishek (shown on the booking page). Edit freely. */
+  samagri: [
+    { en: "Milk (1 litre)", hi: "दूध (1 लीटर)", mr: "दूध (१ लिटर)" },
+    { en: "Curd", hi: "दही", mr: "दही" },
+    { en: "Ghee", hi: "घी", mr: "तूप" },
+    { en: "Honey", hi: "शहद", mr: "मध" },
+    { en: "Sugar", hi: "शक्कर", mr: "साखर" },
+    { en: "Gangajal", hi: "गंगाजल", mr: "गंगाजल" },
+    { en: "Bilva patra (bel leaves)", hi: "बिल्वपत्र", mr: "बेलपत्र" },
+    { en: "Flowers & garland", hi: "पुष्प व माला", mr: "फुले व हार" },
+    { en: "Fruits", hi: "फल", mr: "फळे" },
+    { en: "Coconut", hi: "नारियल", mr: "नारळ" },
+    { en: "Agarbatti & camphor", hi: "अगरबत्ती व कपूर", mr: "अगरबत्ती व कापूर" },
+    { en: "Sweets for naivedya", hi: "नैवेद्य हेतु मिठाई", mr: "नैवेद्यासाठी मिठाई" }
+  ],
+
+  /* ---------- Temple needs (Donate page) ----------
+     "code" must match the Code column in the Google Sheet's "Temple Needs" tab.
+     Whether an item is still needed or already sponsored is set in that Sheet. */
+  needs: [
+    { code: "cctv", cat: "safety", icon: "📹", name: { en: "CCTV cameras with recorder", hi: "रिकॉर्डर सहित CCTV कैमरे", mr: "रेकॉर्डरसह CCTV कॅमेरे" } },
+    { code: "fire", cat: "safety", icon: "🧯", name: { en: "Fire extinguishers", hi: "अग्निशामक यंत्र", mr: "अग्निशामक यंत्रे" } },
+    { code: "firstaid", cat: "safety", icon: "🩹", name: { en: "First-aid kit", hi: "प्राथमिक चिकित्सा किट", mr: "प्रथमोपचार पेटी" } },
+    { code: "hundi", cat: "safety", icon: "🔒", name: { en: "Donation box (hundi) with lock", hi: "ताले सहित दानपेटी", mr: "कुलूपबंद दानपेटी" } },
+    { code: "benches", cat: "comfort", icon: "🪑", name: { en: "Benches for elders", hi: "बुज़ुर्गों के लिए बेंच", mr: "ज्येष्ठांसाठी बाक" } },
+    { code: "fans", cat: "comfort", icon: "🌀", name: { en: "Ceiling / wall fans", hi: "छत / दीवार पंखे", mr: "छताचे / भिंतीवरील पंखे" } },
+    { code: "ro", cat: "comfort", icon: "🚰", name: { en: "Drinking water purifier (RO) with cooler", hi: "कूलर सहित पेयजल शुद्धिकरण (RO)", mr: "कूलरसह पिण्याच्या पाण्याचे शुद्धीकरण (RO)" } },
+    { code: "shoes", cat: "comfort", icon: "👟", name: { en: "Shoe stand / footwear rack", hi: "जूता स्टैंड", mr: "चपला स्टँड" } },
+    { code: "durries", cat: "comfort", icon: "🧶", name: { en: "Durries / mats for sitting", hi: "बैठने के लिए दरी / चटाई", mr: "बसण्यासाठी सतरंजी / चटई" } },
+    { code: "canopy", cat: "comfort", icon: "⛱️", name: { en: "Shade / canopy over entrance or seating", hi: "प्रवेश या बैठक पर छाया / शामियाना", mr: "प्रवेशद्वार किंवा बैठकीवर छत / मांडव" } },
+    { code: "music", cat: "sound", icon: "🔊", name: { en: "Music system with speakers and microphones", hi: "स्पीकर व माइक सहित म्यूज़िक सिस्टम", mr: "स्पीकर व माइकसह म्युझिक सिस्टम" } },
+    { code: "led", cat: "sound", icon: "💡", name: { en: "LED lighting for mandap and shikhar", hi: "मंडप व शिखर के लिए LED प्रकाश", mr: "मंडप व शिखरासाठी LED प्रकाशयोजना" } },
+    { code: "festlights", cat: "sound", icon: "✨", name: { en: "Decorative festival lighting", hi: "उत्सव की सजावटी रोशनी", mr: "उत्सवासाठी सजावटी रोषणाई" } },
+    { code: "inverter", cat: "sound", icon: "🔋", name: { en: "Inverter / power backup", hi: "इन्वर्टर / पावर बैकअप", mr: "इन्व्हर्टर / पॉवर बॅकअप" } },
+    { code: "bells", cat: "puja", icon: "🔔", name: { en: "Large brass bells", hi: "पीतल के बड़े घंटे", mr: "पितळेच्या मोठ्या घंटा" } },
+    { code: "kalash", cat: "puja", icon: "🏺", name: { en: "Brass / copper kalash and abhishek vessels", hi: "पीतल / तांबे के कलश व अभिषेक पात्र", mr: "पितळ / तांब्याचे कलश व अभिषेक पात्रे" } },
+    { code: "thali", cat: "puja", icon: "🪔", name: { en: "Aarti thalis and diya stands", hi: "आरती थाली व दीप स्टैंड", mr: "आरतीची ताटे व समई" } },
+    { code: "mukut", cat: "puja", icon: "👑", name: { en: "Silver mukut / ornaments for the deities", hi: "देवताओं के लिए चाँदी का मुकुट / आभूषण", mr: "देवतांसाठी चांदीचा मुकुट / अलंकार" } },
+    { code: "vastra", cat: "puja", icon: "🧣", name: { en: "Vastra sets for the deities", hi: "देवताओं के वस्त्र", mr: "देवतांची वस्त्रे" } },
+    { code: "cleaning", cat: "upkeep", icon: "🧹", name: { en: "Cleaning equipment", hi: "सफ़ाई उपकरण", mr: "स्वच्छतेची साधने" } },
+    { code: "cupboard", cat: "upkeep", icon: "🗄️", name: { en: "Storage cupboard for puja samagri", hi: "पूजा सामग्री हेतु अलमारी", mr: "पूजा साहित्यासाठी कपाट" } },
+    { code: "notice", cat: "upkeep", icon: "📌", name: { en: "Notice board", hi: "सूचना पट", mr: "सूचना फलक" } },
+    { code: "livekit", cat: "media", icon: "🎥", name: { en: "Camera / tripod and mic for YouTube live", hi: "YouTube लाइव हेतु कैमरा / ट्राइपॉड व माइक", mr: "YouTube लाइव्हसाठी कॅमेरा / ट्रायपॉड व माइक" } },
+    { code: "tv", cat: "media", icon: "📺", name: { en: "TV screen at the entrance", hi: "प्रवेश द्वार पर TV स्क्रीन", mr: "प्रवेशद्वारावर TV स्क्रीन" } }
   ],
 
   /* ---------- Seva Samiti registration ----------
