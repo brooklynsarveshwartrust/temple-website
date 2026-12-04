@@ -24,6 +24,7 @@
     { id: "members", href: "members.html", key: "nav.members" },
     { id: "deities", href: "deities.html", key: "nav.deities" },
     { id: "timings", href: "timings.html", key: "nav.timings" },
+    { id: "mahashivratri", href: "mahashivratri.html", key: "nav.msr" },
     { id: "gallery", href: "gallery.html", key: "nav.gallery" },
     { id: "videos", href: "videos.html", key: "nav.videos" },
     { id: "aarti", href: "aarti.html", key: "nav.aarti" },

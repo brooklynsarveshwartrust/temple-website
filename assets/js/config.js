@@ -100,7 +100,8 @@ window.SITE = {
               hi: "🚩 मासिक श्री हनुमान जी सुंदरकांड पाठ — {sundarkand} · सायं 5:30 से, तत्पश्चात महाआरती व महाप्रसाद 🙏",
               mr: "🚩 मासिक श्री हनुमान सुंदरकांड पाठ — {sundarkand} · सायं ५:३० पासून, त्यानंतर महाआरती व महाप्रसाद 🙏" } },
     { text: { en: "🌸 Seva Samiti registrations are open for Brooklyn Society residents", hi: "🌸 ब्रुकलिन सोसाइटी निवासियों के लिए सेवा समिति पंजीकरण शुरू", mr: "🌸 ब्रुकलिन सोसायटीतील रहिवाशांसाठी सेवा समिती नोंदणी सुरू" }, link: "seva.html" },
-    { text: { en: "🔔 Sponsor Sundarkand Prasad or floral Shringar for your family's special day", hi: "🔔 अपने परिवार के विशेष दिन पर सुंदरकांड प्रसाद या पुष्प श्रृंगार प्रायोजित करें", mr: "🔔 आपल्या कुटुंबाच्या खास दिवशी सुंदरकांड प्रसाद किंवा पुष्प शृंगार प्रायोजित करा" }, link: "seva.html#opportunities" }
+    { text: { en: "🔔 Sponsor Sundarkand Prasad or floral Shringar for your family's special day", hi: "🔔 अपने परिवार के विशेष दिन पर सुंदरकांड प्रसाद या पुष्प श्रृंगार प्रायोजित करें", mr: "🔔 आपल्या कुटुंबाच्या खास दिवशी सुंदरकांड प्रसाद किंवा पुष्प शृंगार प्रायोजित करा" }, link: "booking.html#seva-pick" },
+    { text: { en: "🔱 Maha Shivaratri — Saturday, 6 March 2027 · Seva, contribution & volunteering details", hi: "🔱 महाशिवरात्रि — शनिवार, 6 मार्च 2027 · सेवा, सहयोग व स्वयंसेवा की जानकारी", mr: "🔱 महाशिवरात्री — शनिवार, ६ मार्च २०२७ · सेवा, योगदान व स्वयंसेवेची माहिती" }, link: "mahashivratri.html" }
   ],
 
   /* ---------- Google Drive photo albums ----------

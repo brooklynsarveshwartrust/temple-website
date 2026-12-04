@@ -49,7 +49,7 @@ window.I18N = {
     "ly.print": "Print", "ly.share": "Share link",
     "ly.tip": "Tip: tap a line to highlight it, then use ↑ ↓ keys to follow along. Versions may vary slightly by tradition.",
     /* Booking & sponsorship */
-    "nav.booking": "Book Puja",
+    "nav.booking": "Book Puja", "nav.msr": "Mahashivratri",
     "credit.shringar": "Today's Shringar is offered by {name}",
     "ncat.safety": "Safety & security",
     "ncat.comfort": "Comfort for devotees",
@@ -298,7 +298,7 @@ window.I18N = {
     /* 404 */
     "nf.title": "यह पृष्ठ नहीं मिला", "nf.p": "पृष्ठ हट गया होगा। महादेव आपको घर का रास्ता दिखाएँ।",
     /* Booking & sponsorship */
-    "nav.booking": "पूजा बुकिंग",
+    "nav.booking": "पूजा बुकिंग", "nav.msr": "महाशिवरात्रि",
     "credit.shringar": "आज का श्रृंगार {name} द्वारा अर्पित",
     "ncat.safety": "सुरक्षा",
     "ncat.comfort": "भक्तों की सुविधा",
@@ -619,7 +619,7 @@ window.I18N = {
     /* 404 */
     "nf.title": "हे पान सापडले नाही", "nf.p": "पान हलवले गेले असावे. महादेव तुम्हाला घरचा मार्ग दाखवोत.",
     /* Booking & sponsorship */
-    "nav.booking": "पूजा बुकिंग",
+    "nav.booking": "पूजा बुकिंग", "nav.msr": "महाशिवरात्री",
     "credit.shringar": "आजचा शृंगार {name} यांच्याकडून अर्पण",
     "ncat.safety": "सुरक्षा",
     "ncat.comfort": "भक्तांच्या सोयी",
