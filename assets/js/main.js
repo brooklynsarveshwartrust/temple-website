@@ -705,6 +705,28 @@
   });
   on("members-count", function (el) { el.textContent = String((S.members || []).length); });
 
+  // Sahyogi Sadasya: names from the Seva Google Form's responses Sheet (via the Apps Script)
+  var supporters = null, supLoading = false;
+  on("supporters-list", function (el) {
+    function paint() {
+      var box = document.getElementById("supporters");
+      if (!supporters || !supporters.length) { if (box) box.hidden = true; return; }
+      el.innerHTML = supporters.map(function (n) {
+        return '<article class="member reveal"><div class="member__avatar"><span class="member__om" aria-hidden="true">ॐ</span></div>' +
+          '<h3 class="member__name">' + esc(n) + "</h3></article>";
+      }).join("");
+      if (box) box.hidden = false;
+      observeReveal(el);
+    }
+    if (supporters) return paint();
+    if (supLoading || !bookingUrl()) return;
+    supLoading = true;
+    api({ action: "supporters" }).then(function (d) {
+      supporters = (d && d.ok && Array.isArray(d.names)) ? d.names.filter(function (n) { return typeof n === "string" && n; }) : [];
+      var cur = document.getElementById("supporters-list"); if (cur) { el = cur; paint(); }
+    }).catch(function () { supporters = []; });
+  });
+
   on("contact-list", function (el) {
     var items = [
       ["📍", tr("contact.address"), esc(pick(S.address))],
