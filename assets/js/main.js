@@ -225,7 +225,7 @@
     s.setAttribute("data-goatcounter", "https://" + gcCode + ".goatcounter.com/count");
     document.head.appendChild(s);
     if (!window.fetch) return;
-    fetch("https://" + gcCode + ".goatcounter.com/counter/TOTAL.json")
+    fetch("https://" + gcCode + ".goatcounter.com/counter/TOTAL.json?start=2026-12-01")   // without a start date GoatCounter returns 0
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.count) { visitTotal = String(d.count); paintVisits(); } })
       .catch(function () {});
