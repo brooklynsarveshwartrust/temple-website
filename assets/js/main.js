@@ -225,7 +225,7 @@
     s.setAttribute("data-goatcounter", "https://" + gcCode + ".goatcounter.com/count");
     document.head.appendChild(s);
     if (!window.fetch) return;
-    fetch("https://" + gcCode + ".goatcounter.com/counter/TOTAL.json?start=2026-12-01")   // without a start date GoatCounter returns 0
+    fetch("https://" + gcCode + ".goatcounter.com/counter/TOTAL.json?start=2026-11-01&t=" + Math.floor(Date.now() / 600000))   // start date: without it GoatCounter returns 0; t: new URL every 10 min so the count is never stale
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.count) { visitTotal = String(d.count); paintVisits(); } })
       .catch(function () {});
