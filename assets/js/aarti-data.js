@@ -22,7 +22,7 @@ window.AARTI = [
     ]
   },
   {
-    id: "ganesh", icon: "🐘",
+    id: "ganesh", icon: '<img class="icon-img" src="images/ganpati-icon.png" alt="">',
     title: "सुखकर्ता दुःखहर्ता",
     sub: { en: "Shri Ganpati Aarti (Marathi) — Samarth Ramdas", hi: "श्री गणपति आरती (मराठी) — समर्थ रामदास", mr: "श्री गणपतीची आरती — समर्थ रामदास" },
     sections: [

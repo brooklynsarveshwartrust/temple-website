@@ -398,7 +398,7 @@
     if (!ev) { el.closest(".countdown-card") && (el.closest(".countdown-card").hidden = true); return; }
     var target = istDate(ev.date, ev.time || "06:00");
     var card = el.closest(".countdown-card") || document;
-    var nm = card.querySelector("[data-cd-name]"); if (nm) nm.textContent = (ev.icon ? ev.icon + " " : "") + pick(ev.name);
+    var nm = card.querySelector("[data-cd-name]"); if (nm) nm.innerHTML = (ev.icon ? ev.icon + " " : "") + esc(pick(ev.name));
     var dt = card.querySelector("[data-cd-date]"); if (dt) dt.textContent = fmtDate(target, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " · " + fmtTime(ev.time || "06:00");
     var cal = card.querySelector("[data-cd-cal]"); if (cal) cal.href = gcalLink(ev);
     var units = ["days", "hours", "mins", "secs"];

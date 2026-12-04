@@ -84,7 +84,7 @@ window.SITE = {
       desc: { en: "Ram Janmotsav at noon, palna & prasad", hi: "दोपहर राम जन्मोत्सव, पालना व प्रसाद", mr: "दुपारी रामजन्मोत्सव, पाळणा व प्रसाद" } },
     { date: "2027-04-21", time: "06:00", icon: "🚩", featured: true, name: { en: "Shri Hanuman Jayanti", hi: "श्री हनुमान जयंती", mr: "श्री हनुमान जयंती" },
       desc: { en: "Sunrise Janmotsav puja, Sampoorna Sundarkand, Maha Aarti & Bhandara", hi: "सूर्योदय जन्मोत्सव पूजा, संपूर्ण सुंदरकांड, महाआरती व भंडारा", mr: "सूर्योदयी जन्मोत्सव पूजा, संपूर्ण सुंदरकांड, महाआरती व भंडारा" } },
-    { date: "2027-09-04", time: "10:00", icon: "🐘", featured: true, name: { en: "Ganesh Chaturthi", hi: "गणेश चतुर्थी", mr: "श्री गणेश चतुर्थी" },
+    { date: "2027-09-04", time: "10:00", icon: '<img class="icon-img" src="images/ganpati-icon.png" alt="">', featured: true, name: { en: "Ganesh Chaturthi", hi: "गणेश चतुर्थी", mr: "श्री गणेश चतुर्थी" },
       desc: { en: "Community Ganpati Sthapana, daily aarti & cultural evenings", hi: "सामूहिक गणपति स्थापना, नित्य आरती व सांस्कृतिक संध्या", mr: "सार्वजनिक गणपती स्थापना, रोजची आरती व सांस्कृतिक कार्यक्रम" } },
     { date: "2027-09-30", time: "08:00", icon: "🦁", featured: true, name: { en: "Sharad Navratri begins", hi: "शारदीय नवरात्रि आरंभ", mr: "शारदीय नवरात्रारंभ" },
       desc: { en: "Ghatasthapana, nine-day Devi puja, Ashtami Havan & Kanya Pujan", hi: "घटस्थापना, नौ दिन देवी पूजा, अष्टमी हवन व कन्या पूजन", mr: "घटस्थापना, नऊ दिवस देवी पूजा, अष्टमी होम व कन्या पूजन" } },
