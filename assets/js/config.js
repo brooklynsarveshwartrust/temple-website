@@ -180,6 +180,12 @@ window.SITE = {
     { role: "member", name: "Mr. Vijay Jaisingh Pawar", photo: "" }
   ],
 
+  /* ---------- Visitor counter (GoatCounter, free) ----------
+     The code chosen at goatcounter.com/signup, e.g. "sarveshwarshivalay" for
+     sarveshwarshivalay.goatcounter.com. Leave "" to switch counting off.
+     The footer count needs: GoatCounter ▸ Settings ▸ "Allow adding visitor counts on your website". */
+  goatcounter: "sarveshwarshivalay",
+
   /* ---------- Puja booking & sponsorship (booking.html) ----------
      scriptUrl: the Google Apps Script "Web app" link for the "Shivalay Bookings" Google Sheet
      (see temple-plans/SETUP-GOOGLE-SHEET.md). While it is "", the page asks devotees to book on WhatsApp.

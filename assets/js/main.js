@@ -208,8 +208,32 @@
       "</div>" +
       '<div class="container footer-bottom">' +
         "<span>© " + new Date().getFullYear() + " " + esc(pick(S.trust)) + ". " + esc(tr("footer.rights")) + "</span>" +
+        '<span class="visit-count" id="visit-count" hidden></span>' +
         '<span class="deva">॥ ॐ नमः शिवाय ॥</span>' +
       "</div>";
+  }
+
+  /* ---------------- Visitor counter (GoatCounter) ---------------- */
+  var gcCode = String(S.goatcounter || "").replace(/[^a-z0-9-]/gi, "");
+  var visitTotal = null;
+  function startCounter() {
+    if (!gcCode) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + gcCode + ".goatcounter.com/count");
+    document.head.appendChild(s);
+    if (!window.fetch) return;
+    fetch("https://" + gcCode + ".goatcounter.com/counter/TOTAL.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.count) { visitTotal = String(d.count); paintVisits(); } })
+      .catch(function () {});
+  }
+  function paintVisits() {
+    var el = document.getElementById("visit-count");
+    if (!el || visitTotal === null) return;
+    el.textContent = "👁 " + tr("footer.visitors") + ": " + visitTotal;
+    el.hidden = false;
   }
 
   function buildActionBar() {
@@ -734,6 +758,7 @@
     renderLayout();
     translateStatic();
     renderers.forEach(function (r) { try { r(); } catch (err) { if (window.console) console.error(err); } });
+    paintVisits();
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
   }
   function setLang(l) {
@@ -754,6 +779,7 @@
   if (io && !/[?&]noanim/.test(location.search)) document.documentElement.classList.add("js-reveal");
   mountLayout();
   renderAll();
+  startCounter();
   observeReveal(document);
   setInterval(function () { paintStatus(); }, 60000);
 })();
