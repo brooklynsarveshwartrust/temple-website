@@ -20,8 +20,9 @@ window.SITE = {
   // Phone / WhatsApp: digits only with country code, e.g. "919876543210". Leave "" to hide.
   phone: "919811911001",
   whatsapp: "919811911001",
-  // Google Maps search text used for the map and the "Directions" button.
-  mapQuery: "Brooklyn Society, Pride World City, Charholi Budruk, Pune 412105",
+  // Exact temple pin (latitude,longitude) used for the map and the "Directions" button.
+  // From https://maps.app.goo.gl/yEe6JQfUGhX3PeJs5
+  mapQuery: "18.621663,73.916245",
 
   /* ---------- Social links (leave "" to hide an icon) ---------- */
   social: {
