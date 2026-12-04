@@ -425,7 +425,7 @@
       "<div><h4>" + (ev.icon ? ev.icon + " " : "") + (ev.page ? '<a href="' + esc(ev.page) + '">' + esc(pick(ev.name)) + " →</a>" : esc(pick(ev.name))) +
         (ev.recurring ? '<span class="badge">' + esc(tr("badge.monthly")) + "</span>" : "") +
         (ev.featured ? '<span class="badge badge--saffron">' + esc(tr("badge.major")) + "</span>" : "") + "</h4>" +
-        '<p><span class="sr-only">' + esc(fmtDate(d)) + " — </span>" + esc(when) + " — " + esc(pick(ev.desc)) + "</p></div>" +
+        '<p><span class="sr-only">' + esc(fmtDate(d)) + " — </span>" + esc(when) + (pick(ev.desc) ? " — " + esc(pick(ev.desc)) : "") + "</p></div>" +
       '<div class="event__actions"><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="' + gcalLink(ev) + '">📅 ' + esc(tr("cta.addCal")) + "</a></div>" +
     "</article>";
   }

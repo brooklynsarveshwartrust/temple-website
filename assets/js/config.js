@@ -71,9 +71,9 @@ window.SITE = {
      Past events are hidden automatically. */
   festivals: [
     { date: "2026-12-23", time: "18:00", icon: "🙏", name: { en: "Shri Datta Jayanti", hi: "श्री दत्त जयंती", mr: "श्री दत्त जयंती" },
-      desc: { en: "Evening bhajan, Datta Janma kirtan & prasad", hi: "सायं भजन, दत्त जन्म कीर्तन व प्रसाद", mr: "सायं भजन, दत्त जन्म कीर्तन व प्रसाद" } },
+      desc: { en: "", hi: "", mr: "" } },
     { date: "2027-01-14", time: "07:00", icon: "🪁", name: { en: "Makar Sankranti", hi: "मकर संक्रांति", mr: "मकर संक्रांत" },
-      desc: { en: "Til-gul distribution & Haldi-Kumkum", hi: "तिल-गुड़ वितरण व हल्दी-कुमकुम", mr: "तिळगूळ वाटप व हळदी-कुंकू" } },
+      desc: { en: "", hi: "", mr: "" } },
     { date: "2027-03-06", time: "06:00", icon: "🔱", featured: true, page: "mahashivratri.html", name: { en: "Maha Shivaratri", hi: "महाशिवरात्रि", mr: "महाशिवरात्री" },
       desc: { en: "Day-long Rudrabhishek, special Shringar, Bhajan Sandhya & four prahar night puja", hi: "दिनभर रुद्राभिषेक, विशेष श्रृंगार, भजन संध्या व चार प्रहर रात्रि पूजा", mr: "दिवसभर रुद्राभिषेक, विशेष शृंगार, भजन संध्या व चार प्रहर रात्रीपूजा" } },
     { date: "2027-03-21", time: "19:00", icon: "🔥", name: { en: "Holika Dahan", hi: "होलिका दहन", mr: "होळी पूजन" },
