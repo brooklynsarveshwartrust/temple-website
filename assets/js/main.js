@@ -714,7 +714,35 @@
     }
     var b = document.getElementById("live-banner");
     if (b) { var u = liveWatchUrl(); b.hidden = !u || !!el; var a = b.querySelector("a"); if (a && u) a.href = u; }
-    if (!liveStarted && (el || b)) { liveStarted = true; checkLive(); setInterval(checkLive, 60000); document.addEventListener("visibilitychange", checkLive); }
+    if (!el) renderMiniLive();
+    if (!liveStarted && bookingUrl()) { liveStarted = true; checkLive(); setInterval(checkLive, 60000); document.addEventListener("visibilitychange", checkLive); }
+  }
+  // Floating mini-player on pages without the big live box. ✕ hides it for this stream only.
+  function renderMiniLive() {
+    var box = document.getElementById("live-mini"), shut = "";
+    try { shut = localStorage.getItem("bss-live-closed") || ""; } catch (e) {}
+    if (!liveId || shut === liveId) { if (box) box.remove(); return; }
+    if (!box || box.getAttribute("data-id") !== liveId) {
+      if (box) box.remove();
+      box = document.createElement("aside");
+      box.id = "live-mini"; box.className = "live-mini"; box.setAttribute("data-id", liveId);
+      box.innerHTML = '<div class="live-mini__bar"><span class="live-dot" aria-hidden="true"></span><strong data-mini-t></strong>' +
+        '<a class="live-mini__btn" target="_blank" rel="noopener" href="' + liveWatchUrl() + '" data-mini-open>⤢</a>' +
+        '<button type="button" class="live-mini__btn" data-mini-close>✕</button></div>' +
+        '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + liveId +
+        '?autoplay=1&mute=1&playsinline=1&rel=0" title="Live Darshan" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+      box.querySelector("[data-mini-close]").addEventListener("click", function () {
+        try { localStorage.setItem("bss-live-closed", liveId); } catch (e) {}
+        box.remove();
+      });
+      document.body.appendChild(box);
+    }
+    box.setAttribute("aria-label", tr("live.nowT"));
+    box.querySelector("[data-mini-t]").textContent = tr("live.mini");
+    box.querySelector("[data-mini-open]").setAttribute("aria-label", tr("live.open"));
+    box.querySelector("[data-mini-open]").title = tr("live.open");
+    box.querySelector("[data-mini-close]").setAttribute("aria-label", tr("live.close"));
+    box.querySelector("[data-mini-close]").title = tr("live.close");
   }
   renderers.push(renderLive);
   on("yt-channel", function (el) { if (S.social && S.social.youtube) el.href = S.social.youtube; else el.closest("[data-yt-wrap]").hidden = true; });
