@@ -179,10 +179,19 @@
       "</div>";
   }
 
+  // Darshan hours grouped by audience: [{label, times}] — residents first, then non-residents
+  function darshanGroups() {
+    var ss = S.sessions || [];
+    var res = ss.map(function (s) { return fmtTime(s.open) + " – " + fmtTime(s.close); }).join(" · ");
+    var pub = ss.filter(function (s) { return s.publicOpen; }).map(function (s) { return fmtTime(s.publicOpen) + " – " + fmtTime(s.publicClose); }).join(" · ");
+    return pub ? [{ label: tr("ses.residentsShort"), times: res }, { label: tr("ses.publicShort"), times: pub }]
+               : ss.map(function (s) { return { label: pick(s.name), times: fmtTime(s.open) + " – " + fmtTime(s.close) }; });
+  }
+
   function buildFooter() {
     var quick = NAV.map(function (n) { return '<li><a href="' + n.href + '">' + esc(tr(n.key)) + "</a></li>"; }).join("");
-    var sessions = (S.sessions || []).map(function (s) {
-      return "<li>" + esc(pick(s.name)) + ": <strong>" + fmtTime(s.open) + " – " + fmtTime(s.close) + "</strong></li>";
+    var sessions = darshanGroups().map(function (g) {
+      return "<li>" + esc(g.label) + ": <strong>" + g.times + "</strong></li>";
     }).join("");
     var soc = S.social || {};
     var socials = [
@@ -374,8 +383,8 @@
 
   // Session summary tiles (home info strip)
   on("info-darshan", function (el) {
-    el.innerHTML = (S.sessions || []).map(function (s) {
-      return "<strong>" + esc(pick(s.name)) + ":</strong> " + fmtTime(s.open) + " – " + fmtTime(s.close);
+    el.innerHTML = darshanGroups().map(function (g) {
+      return "<strong>" + esc(g.label) + ":</strong> " + g.times;
     }).join("<br>");
   });
   on("info-aarti", function (el) {
@@ -456,7 +465,8 @@
   on("sessions", function (el) {
     el.innerHTML = (S.sessions || []).map(function (s) {
       return '<div class="session reveal" data-icon="' + s.icon + '"><h3>' + esc(pick(s.name)) + "</h3><dl>" +
-        "<dt>" + esc(tr("ses.darshan")) + "</dt><dd>" + fmtTime(s.open) + " – " + fmtTime(s.close) + "</dd>" +
+        "<dt>" + esc(tr(s.publicOpen ? "ses.residents" : "ses.darshan")) + "</dt><dd>" + fmtTime(s.open) + " – " + fmtTime(s.close) + "</dd>" +
+        (s.publicOpen ? "<dt>" + esc(tr("ses.public")) + "</dt><dd>" + fmtTime(s.publicOpen) + " – " + fmtTime(s.publicClose) + "</dd>" : "") +
         "<dt>" + esc(pick(s.aartiName)) + "</dt><dd>" + fmtTime(s.aarti) + "</dd></dl></div>";
     }).join("");
     observeReveal(el);
