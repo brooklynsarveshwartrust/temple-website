@@ -679,7 +679,7 @@
   });
   // Live Darshan: the Apps Script (action=live) says whether the YouTube channel is live right now.
   // Live → the stream plays in #live-darshan; not live → a "next aarti" card. Re-checked every minute.
-  var liveId = "", liveStarted = false;
+  var liveId = "", liveStarted = false, bigObs = null, bigInView = false;
   function liveWatchUrl() { return liveId ? "https://www.youtube.com/watch?v=" + liveId : S.liveUrl; }
   function checkLive() {
     if (document.visibilityState === "hidden") return;
@@ -714,7 +714,14 @@
     }
     var b = document.getElementById("live-banner");
     if (b) { var u = liveWatchUrl(); b.hidden = !u || !!el; var a = b.querySelector("a"); if (a && u) a.href = u; }
-    if (!el) renderMiniLive();
+    // Mini-player: every page without the big box, plus Home (hidden while the big box is on screen)
+    if (el && document.body.getAttribute("data-page") === "home" && !bigObs && "IntersectionObserver" in window) {
+      bigObs = new IntersectionObserver(function (es) {
+        bigInView = es[0].isIntersecting; var m = document.getElementById("live-mini"); if (m) m.hidden = bigInView;
+      });
+      bigObs.observe(el);
+    }
+    if (!el || bigObs) renderMiniLive();
     if (!liveStarted && bookingUrl()) { liveStarted = true; checkLive(); setInterval(checkLive, 60000); document.addEventListener("visibilitychange", checkLive); }
   }
   // Floating mini-player on pages without the big live box. ✕ hides it for this stream only.
@@ -737,6 +744,7 @@
       });
       document.body.appendChild(box);
     }
+    box.hidden = bigInView;
     box.setAttribute("aria-label", tr("live.nowT"));
     box.querySelector("[data-mini-t]").textContent = tr("live.mini");
     box.querySelector("[data-mini-open]").setAttribute("aria-label", tr("live.open"));
