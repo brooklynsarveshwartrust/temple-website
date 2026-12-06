@@ -10,6 +10,7 @@
   --saffron: #e65100;
   --saffron-bright: #ff8f00;
   --gold: #d4af37;
+  --live: #ff1744;
   --gold-soft: #f3d77a;
   --gold-pale: #fbf0cf;
   --cream: #fdf8f2;
@@ -468,8 +469,18 @@ tr.is-next td:first-child { box-shadow: inset 4px 0 0 var(--saffron); }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yt--empty { display: grid; place-items: center; text-align: center; padding: 20px; background: linear-gradient(145deg, #2a0a00, #5a1200); }
 .yt--empty span { font-size: .9rem; color: #ffe0b2; }
+[hidden] { display: none !important; }
 .live-banner { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
 .live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ff1744; margin-right: 8px; animation: pulse-red 1.6s infinite; }
+/* Live Darshan box (home + videos) */
+.live-wrap { margin-top: 48px; }
+.live-box { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--gold); padding: 22px; max-width: 920px; margin-inline: auto; }
+.live-box.is-live { border-top-color: var(--live); }
+.live-box__head { display: flex; align-items: center; margin-bottom: 12px; color: var(--maroon); font-size: 1.15rem; }
+.live-box .yt { border-radius: 12px; }
+.live-box__off { display: flex; gap: 16px; align-items: flex-start; }
+.live-box__icon { font-size: 2rem; line-height: 1; }
+.live-box h3 { margin-bottom: 4px; }
 @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(255,23,68,.6); } 70% { box-shadow: 0 0 0 10px rgba(255,23,68,0); } 100% { box-shadow: 0 0 0 0 rgba(255,23,68,0); } }
 
 /* ---------- Aarti ---------- */
