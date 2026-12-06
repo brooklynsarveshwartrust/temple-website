@@ -481,6 +481,14 @@ tr.is-next td:first-child { box-shadow: inset 4px 0 0 var(--saffron); }
 .live-box__off { display: flex; gap: 16px; align-items: flex-start; }
 .live-box__icon { font-size: 2rem; line-height: 1; }
 .live-box h3 { margin-bottom: 4px; }
+/* Floating live mini-player (all other pages, only while live) */
+.live-mini { position: fixed; right: 18px; bottom: 18px; width: 320px; z-index: 140; background: var(--maroon-deep); border: 2px solid var(--live); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.live-mini__bar { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 12px; color: #fff; font-size: .9rem; }
+.live-mini__bar strong { flex: 1; }
+.live-mini__btn { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; font-size: .95rem; cursor: pointer; }
+.live-mini__btn:hover { background: rgba(255,255,255,.25); }
+@media (max-width: 720px) { .live-mini { right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); width: min(62vw, 260px); } }
+@media print { .live-mini { display: none !important; } }
 @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(255,23,68,.6); } 70% { box-shadow: 0 0 0 10px rgba(255,23,68,0); } 100% { box-shadow: 0 0 0 0 rgba(255,23,68,0); } }
 
 /* ---------- Aarti ---------- */
