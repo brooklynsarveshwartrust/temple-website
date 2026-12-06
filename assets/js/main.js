@@ -372,13 +372,15 @@
   renderers.push(paintStatus);
 
   // Next aarti pill
-  on("next-aarti", function (el) {
+  function nextAartiLabel() {
     var n = istParts(), mins = n.h * 60 + n.min;
     var ss = (S.sessions || []).slice().sort(function (a, b) { return toMin(a.aarti) - toMin(b.aarti); });
     var next = ss.filter(function (s) { return toMin(s.aarti) > mins; })[0];
-    var label = next ? fmt(tr("aarti.nextToday"), { name: pick(next.aartiName), time: fmtTime(next.aarti) })
-                     : (ss[0] ? fmt(tr("aarti.nextTomorrow"), { name: pick(ss[0].aartiName), time: fmtTime(ss[0].aarti) }) : "");
-    el.innerHTML = '<span aria-hidden="true">🔔</span><span>' + esc(label) + "</span>";
+    return next ? fmt(tr("aarti.nextToday"), { name: pick(next.aartiName), time: fmtTime(next.aarti) })
+                : (ss[0] ? fmt(tr("aarti.nextTomorrow"), { name: pick(ss[0].aartiName), time: fmtTime(ss[0].aarti) }) : "");
+  }
+  on("next-aarti", function (el) {
+    el.innerHTML = '<span aria-hidden="true">🔔</span><span>' + esc(nextAartiLabel()) + "</span>";
   });
 
   // Session summary tiles (home info strip)
@@ -675,7 +677,46 @@
     el.querySelectorAll(".video-card").forEach(bindYT);
     observeReveal(el);
   });
-  on("live-banner", function (el) { el.hidden = !S.liveUrl; var a = el.querySelector("a"); if (a && S.liveUrl) a.href = S.liveUrl; });
+  // Live Darshan: the Apps Script (action=live) says whether the YouTube channel is live right now.
+  // Live → the stream plays in #live-darshan; not live → a "next aarti" card. Re-checked every minute.
+  var liveId = "", liveStarted = false;
+  function liveWatchUrl() { return liveId ? "https://www.youtube.com/watch?v=" + liveId : S.liveUrl; }
+  function checkLive() {
+    if (document.visibilityState === "hidden") return;
+    api({ action: "live" }).then(function (r) {
+      var id = r && r.live && /^[\w-]{11}$/.test(r.videoId) ? r.videoId : "";
+      if (id !== liveId) { liveId = id; renderLive(); }
+    }).catch(function () {});
+  }
+  function renderLive() {
+    var el = document.getElementById("live-darshan");
+    if (el) {
+      var yt = (S.social && S.social.youtube) || "";
+      var frame = el.querySelector("iframe");
+      if (liveId && !(frame && frame.getAttribute("data-id") === liveId)) {
+        el.innerHTML = '<div class="live-box__head"><span class="live-dot" aria-hidden="true"></span><strong data-live-t></strong></div>' +
+          '<div class="yt"><iframe data-id="' + liveId + '" src="https://www.youtube-nocookie.com/embed/' + liveId +
+          '?autoplay=1&mute=1&playsinline=1&rel=0" title="Live Darshan" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+          '<div class="btn-row mt-2"><a class="btn btn--ghost" target="_blank" rel="noopener" href="' + liveWatchUrl() + '" data-live-open></a></div>';
+      } else if (!liveId) {
+        el.innerHTML = '<div class="live-box__off"><span class="live-box__icon" aria-hidden="true">📺</span><div>' +
+          '<h3 data-live-t></h3><p class="muted" data-live-p></p><p class="date-chip" data-live-next></p>' +
+          (yt ? '<div class="btn-row mt-2"><a class="btn" target="_blank" rel="noopener" href="' + esc(yt) + '?sub_confirmation=1" data-live-sub></a>' +
+                '<a class="btn btn--ghost" target="_blank" rel="noopener" href="' + esc(yt) + '/streams" data-live-past></a></div>' : "") +
+          "</div></div>";
+      }
+      el.classList.toggle("is-live", !!liveId);
+      var set = function (sel, key) { var x = el.querySelector(sel); if (x) x.textContent = tr(key); };
+      set("[data-live-t]", liveId ? "live.nowT" : "live.offT");
+      set("[data-live-p]", "live.offP"); set("[data-live-sub]", "live.sub");
+      set("[data-live-past]", "live.past"); set("[data-live-open]", "live.open");
+      var nx = el.querySelector("[data-live-next]"); if (nx) nx.textContent = "🔔 " + nextAartiLabel();
+    }
+    var b = document.getElementById("live-banner");
+    if (b) { var u = liveWatchUrl(); b.hidden = !u || !!el; var a = b.querySelector("a"); if (a && u) a.href = u; }
+    if (!liveStarted && (el || b)) { liveStarted = true; checkLive(); setInterval(checkLive, 60000); document.addEventListener("visibilitychange", checkLive); }
+  }
+  renderers.push(renderLive);
   on("yt-channel", function (el) { if (S.social && S.social.youtube) el.href = S.social.youtube; else el.closest("[data-yt-wrap]").hidden = true; });
 
   // Donation details
