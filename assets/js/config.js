@@ -38,7 +38,7 @@ window.SITE = {
   sessions: [
     { id: "morning", icon: "🌅", name: { en: "Morning Darshan", hi: "प्रातः दर्शन", mr: "सकाळचे दर्शन" }, open: "06:00", close: "13:00", publicOpen: "06:30", publicClose: "10:00", aarti: "07:00",
       aartiName: { en: "Kakad / Morning Aarti", hi: "प्रातः आरती", mr: "काकड / सकाळची आरती" } },
-    { id: "evening", icon: "🪔", name: { en: "Evening Darshan", hi: "सायं दर्शन", mr: "संध्याकाळचे दर्शन" }, open: "16:00", close: "22:00", publicOpen: "18:00", publicClose: "20:30", aarti: "19:30",
+    { id: "evening", icon: "🪔", name: { en: "Evening Darshan", hi: "सायं दर्शन", mr: "संध्याकाळचे दर्शन" }, open: "16:00", close: "21:00", publicOpen: "18:00", publicClose: "20:30", aarti: "19:30",
       aartiName: { en: "Sandhya Maha Aarti", hi: "संध्या महाआरती", mr: "सायं महाआरती" } }
   ],
 
