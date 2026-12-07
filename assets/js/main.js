@@ -659,7 +659,7 @@
         f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
         f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
         var wrap = document.createElement("div");
-        wrap.className = "yt"; wrap.appendChild(f);
+        wrap.className = b.className; wrap.appendChild(f);
         b.replaceWith(wrap);
       });
     });
@@ -677,6 +677,28 @@
     el.querySelectorAll(".video-card").forEach(bindYT);
     observeReveal(el);
   });
+  // YouTube Shorts (videos page): newest public Shorts from the Apps Script (action=shorts)
+  var shortsList = null;
+  on("shorts-list", function (el) {
+    if (shortsList === null) {
+      shortsList = [];
+      api({ action: "shorts" }).then(function (r) {
+        shortsList = (r && r.shorts || []).filter(function (x) { return /^[\w-]{11}$/.test(x.id); });
+        paintShorts(el);
+      }).catch(function () {});
+    }
+    paintShorts(el);
+  });
+  function paintShorts(el) {
+    var wrap = document.getElementById("shorts");
+    if (wrap) wrap.hidden = !shortsList.length;
+    el.innerHTML = shortsList.map(function (v) {
+      return '<article class="short-card"><button type="button" class="yt yt--short" data-yt="' + v.id + '" aria-label="' + esc(tr("video.play") + ": " + v.title) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg\'">' +
+        '<span class="yt__play" aria-hidden="true"></span></button><h3>' + esc(v.title) + "</h3></article>";
+    }).join("");
+    bindYT(el);
+  }
   // Live Darshan: the Apps Script (action=live) says whether the YouTube channel is live right now.
   // Live → the stream plays in #live-darshan; not live → a "next aarti" card. Re-checked every minute.
   var liveId = "", liveStarted = false, bigObs = null, bigInView = false;
