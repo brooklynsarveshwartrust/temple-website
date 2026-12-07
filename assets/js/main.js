@@ -20,12 +20,12 @@
   ];
   var NAV = [
     { id: "home", href: "index.html", key: "nav.home" },
-    { id: "history", href: "history.html", key: "nav.history" },
+    { id: "history", href: "history.html", key: "nav.history", off: true },     // off: hidden from menus for now (page still exists)
     { id: "members", href: "members.html", key: "nav.members" },
     { id: "deities", href: "deities.html", key: "nav.deities" },
     { id: "timings", href: "timings.html", key: "nav.timings" },
     { id: "mahashivratri", href: "mahashivratri.html", key: "nav.msr" },
-    { id: "gallery", href: "gallery.html", key: "nav.gallery" },
+    { id: "gallery", href: "gallery.html", key: "nav.gallery", off: true },
     { id: "videos", href: "videos.html", key: "nav.videos" },
     { id: "aarti", href: "aarti.html", key: "nav.aarti" },
     { id: "seva", href: "seva.html", key: "nav.seva" },
@@ -158,7 +158,7 @@
   }
 
   function buildHeader() {
-    var links = NAV.map(function (n) {
+    var links = NAV.filter(function (n) { return !n.off; }).map(function (n) {
       return '<li><a href="' + n.href + '"' + (n.id === page ? ' aria-current="page"' : "") + ">" + esc(tr(n.key)) + "</a></li>";
     }).join("");
     var langs = LANGS.map(function (l) {
@@ -189,7 +189,7 @@
   }
 
   function buildFooter() {
-    var quick = NAV.map(function (n) { return '<li><a href="' + n.href + '">' + esc(tr(n.key)) + "</a></li>"; }).join("");
+    var quick = NAV.filter(function (n) { return !n.off; }).map(function (n) { return '<li><a href="' + n.href + '">' + esc(tr(n.key)) + "</a></li>"; }).join("");
     var sessions = darshanGroups().map(function (g) {
       return "<li>" + esc(g.label) + ": <strong>" + g.times + "</strong></li>";
     }).join("");

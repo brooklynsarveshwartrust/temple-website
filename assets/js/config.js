@@ -191,7 +191,7 @@ window.SITE = {
   /* ---------- Puja booking & sponsorship (booking.html) ----------
      scriptUrl: the Google Apps Script "Web app" link for the "Shivalay Bookings" Google Sheet
      (see temple-plans/SETUP-GOOGLE-SHEET.md). While it is "", the page asks devotees to book on WhatsApp.
-     Slot rules, blocked dates and the 30-day window are controlled by the Google Sheet. */
+     Slot rules, blocked dates and the booking window (7 days Abhishek/Shringar, 30 days Prasad) are controlled by the Google Sheet. */
   booking: {
     scriptUrl: "https://script.google.com/macros/s/AKfycbwKEyLeU7GAFKXlaX7l3OsYgp1cx70nI_ZDnBy05VBBLI7zAcb9lkSnyDwJwyvS-hdU/exec",
     dakshina: { en: "As per Samiti — paid at the temple", hi: "समिति अनुसार — मंदिर में भुगतान", mr: "समितीनुसार — मंदिरात भरणा" }

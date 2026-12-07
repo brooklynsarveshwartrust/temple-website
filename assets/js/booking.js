@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var SEVAS = ["mahabhishek", "shringar", "prasad"];
-  var SLOT_START = { "08:00": "08:00", "17:00": "17:00", "day": "06:00", "sundarkand": "17:30" };
+  var SLOT_START = { "08:00": "08:00", "16:30": "16:30", "17:00": "17:00", "day": "06:00", "sundarkand": "17:30" };
   var state = { seva: null, data: null, month: null, date: null, slot: null, loading: false, error: false };
 
   function slotLabel(s) {
