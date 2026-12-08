@@ -155,7 +155,7 @@ window.SITE = {
   /* ---------- Donations ---------- */
   donation: {
     // UPI ID such as "brooklynsamiti@sbi". Leave "" until it is ready. (Only the UPI scanner is shown — no bank details.)
-    upiId: "",
+    upiId: "eazypay.UEPS2ZPJ9FENC8H@icici",
     upiName: "Brooklyn Sarveshwar Samiti",
     // Set to true once the Samiti has 80G approval, to show the tax-benefit note.
     has80G: false
