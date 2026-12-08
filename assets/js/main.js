@@ -30,7 +30,8 @@
     { id: "aarti", href: "aarti.html", key: "nav.aarti" },
     { id: "seva", href: "seva.html", key: "nav.seva" },
     { id: "booking", href: "booking.html", key: "nav.booking" },
-    { id: "contact", href: "contact.html", key: "nav.contact" }
+    { id: "contact", href: "contact.html", key: "nav.contact" },
+    { id: "feedback", href: "feedback.html", key: "nav.feedback", footerOnly: true }   // footerOnly: footer links, not the top menu
   ];
 
   /* ---------------- Language ---------------- */
@@ -158,7 +159,7 @@
   }
 
   function buildHeader() {
-    var links = NAV.filter(function (n) { return !n.off; }).map(function (n) {
+    var links = NAV.filter(function (n) { return !n.off && !n.footerOnly; }).map(function (n) {
       return '<li><a href="' + n.href + '"' + (n.id === page ? ' aria-current="page"' : "") + ">" + esc(tr(n.key)) + "</a></li>";
     }).join("");
     var langs = LANGS.map(function (l) {
