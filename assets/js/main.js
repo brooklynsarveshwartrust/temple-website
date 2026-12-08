@@ -782,9 +782,18 @@
   on("donate-upi", function (el) {
     var d = S.donation || {};
     if (d.upiId) {
-      var link = "upi://pay?pa=" + encodeURIComponent(d.upiId) + "&pn=" + encodeURIComponent(d.upiName || pick(S.trust)) + "&cu=INR&tn=" + encodeURIComponent("Shivalay Daan");
-      el.innerHTML = '<div class="kv__row"><span>UPI ID</span><strong>' + esc(d.upiId) + '</strong><button class="copy-btn" type="button" data-copy="' + esc(d.upiId) + '">' + esc(tr("cta.copy")) + "</button></div>" +
-        '<a class="btn btn--gold btn--block mt-2" href="' + link + '">📱 ' + esc(tr("donate.payUpi")) + "</a>" +
+      var q = "pa=" + encodeURIComponent(d.upiId) + "&pn=" + encodeURIComponent(d.upiName || pick(S.trust)) + "&cu=INR&tn=" + encodeURIComponent("Shivalay Daan");
+      // Open Google Pay / PhonePe directly (Android: intent with the app's package; iPhone: the app's own scheme)
+      var android = /Android/i.test(navigator.userAgent);
+      var appLink = function (pkg, iosScheme) {
+        return android ? "intent://pay?" + q + "#Intent;scheme=upi;package=" + pkg + ";end" : iosScheme + q;
+      };
+      el.innerHTML = '<p class="notice notice--info"><strong>⚠️ ' + esc(tr("donate.verify")) + "</strong></p>" +
+        '<div class="kv__row"><span>UPI ID</span><strong>' + esc(d.upiId) + '</strong><button class="copy-btn" type="button" data-copy="' + esc(d.upiId) + '">' + esc(tr("cta.copy")) + "</button></div>" +
+        '<div class="btn-row mt-2">' +
+        '<a class="btn btn--gold" href="' + esc(appLink("com.google.android.apps.nbu.paisa.user", "gpay://upi/pay?")) + '">📱 Google Pay</a>' +
+        '<a class="btn btn--gold" href="' + esc(appLink("com.phonepe.app", "phonepe://pay?")) + '">📱 PhonePe</a>' +
+        "</div>" +
         '<p class="small muted mt-1">' + esc(tr("donate.upiHint")) + "</p>";
     } else {
       el.innerHTML = '<p class="notice notice--info">⏳ ' + esc(tr("donate.soon")) + "</p>";
