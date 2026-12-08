@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback | Brooklyn Sarveshwar Shivalay</title>
+  <meta name="description" content="Share your appreciation, suggestions or complaints with the Brooklyn Sarveshwar Samiti — you can stay anonymous.">
+  <meta name="theme-color" content="#7a0000">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Feedback | Brooklyn Sarveshwar Shivalay">
+  <meta property="og:image" content="https://www.sarveshwarshivalaybrooklyn.org/images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="feedback" data-title-key="nav.feedback">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="images/temple-hero.jpg" alt=""></div>
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.feedback">Feedback</span></p>
+      <h1 data-i18n="fb.h1">Share Your Feedback</h1>
+      <p data-i18n="fb.lead">Your words help the Samiti care for the Shivalay better. Share appreciation, suggestions or concerns — you can stay anonymous.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 760px;">
+      <form class="form-card reveal" id="fb-form" novalidate>
+        <div class="form-grid">
+          <fieldset class="field full" id="fb-res-field">
+            <legend><span data-i18n="fb.res">Are you a Brooklyn Society resident?</span> <span class="req">*</span></legend>
+            <div class="check-grid">
+              <label class="check"><input type="radio" name="resident" value="yes"> <span data-i18n="fb.resYes">Yes, Brooklyn resident</span></label>
+              <label class="check"><input type="radio" name="resident" value="no"> <span data-i18n="fb.resNo">No, visitor / outside</span></label>
+            </div>
+            <p class="field__error" data-i18n="fb.errRes">Please choose one.</p>
+          </fieldset>
+
+          <fieldset class="field full" id="fb-type-field">
+            <legend><span data-i18n="fb.type">Type of feedback</span> <span class="req">*</span></legend>
+            <div class="check-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+              <label class="check"><input type="radio" name="type" value="appreciation"> <span data-i18n="fb.tApp">🙏 Appreciation</span></label>
+              <label class="check"><input type="radio" name="type" value="suggestion"> <span data-i18n="fb.tSug">💡 Suggestion</span></label>
+              <label class="check"><input type="radio" name="type" value="complaint"> <span data-i18n="fb.tCom">⚠️ Complaint</span></label>
+              <label class="check"><input type="radio" name="type" value="other"> <span data-i18n="fb.tOth">💬 Other</span></label>
+            </div>
+            <p class="field__error" data-i18n="fb.errType">Please choose a type.</p>
+          </fieldset>
+
+          <div class="field full">
+            <label for="fb-msg"><span data-i18n="fb.msg">Your feedback</span> <span class="req">*</span></label>
+            <p class="small muted" style="margin: -2px 0 8px;" data-i18n="fb.msgHint">Please be specific about the issue and as clear as possible — what happened, where, and when.</p>
+            <textarea id="fb-msg" name="message" rows="6" maxlength="2000" data-i18n-ph="fb.msgPh" placeholder="Write your feedback here…"></textarea>
+            <p class="field__error" data-i18n="fb.errMsg">Please write a few words (at least 5 characters).</p>
+          </div>
+
+          <div class="field full">
+            <label class="check" style="font-weight:500; color: var(--text);"><input type="checkbox" name="anonymous" id="fb-anon"> <span data-i18n="fb.anon">Send anonymously (your name and number will not be shared)</span></label>
+          </div>
+
+          <div class="field" id="fb-name-wrap">
+            <label for="fb-name" data-i18n="fb.name">Name (optional)</label>
+            <input id="fb-name" name="name" maxlength="80" autocomplete="name">
+          </div>
+          <div class="field" id="fb-mobile-wrap">
+            <label for="fb-mobile" data-i18n="fb.mobile">Mobile number (optional, if you'd like the Samiti to call you back)</label>
+            <input id="fb-mobile" name="mobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel">
+            <p class="field__error" data-i18n="err.mobile">Please enter a valid 10-digit mobile number.</p>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <div class="notice notice--err mt-2" id="fb-error" hidden></div>
+        <button class="btn btn--block mt-3" type="submit" id="fb-submit" data-i18n="fb.submit">🙏 Send Feedback</button>
+      </form>
+
+      <div class="form-card success-panel" id="fb-success" hidden tabindex="-1">
+        <div class="big" aria-hidden="true">🙏</div>
+        <h3 data-i18n="fb.okT">Thank you for your feedback!</h3>
+        <p class="mt-1 muted" data-i18n="fb.okP">The Samiti reads every message. Har Har Mahadev!</p>
+        <div class="btn-row btn-row--center mt-3"><button class="btn btn--ghost" type="button" id="fb-again" data-i18n="fb.again">Send another</button></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/feedback.js"></script>
+</body>
+</html>
