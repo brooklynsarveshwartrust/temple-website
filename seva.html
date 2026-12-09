@@ -63,9 +63,33 @@
           </div>
         </div>
 
-        <!-- Step 2: Google Form (responses go to the Samiti's linked Google Sheet) -->
-        <div id="reg" hidden>
+        <!-- Step 2: payment frequency + monthly amount (pre-filled into the Google Form) -->
+        <form id="plan" novalidate hidden>
           <p class="notice notice--ok" data-i18n="form.confirmed">✓ Residency confirmed. Please complete your Seva Samiti registration below.</p>
+          <div class="form-grid mt-2">
+            <fieldset class="field full" id="plan-freq-field">
+              <legend><span data-i18n="plan.freq">How will you pay?</span> <span class="req">*</span></legend>
+              <div class="check-grid">
+                <label class="check"><input type="radio" name="freq" value="Monthly" data-months="1"> <span data-i18n="plan.fM">Monthly</span></label>
+                <label class="check"><input type="radio" name="freq" value="Quarterly" data-months="3"> <span data-i18n="plan.fQ">Quarterly (every 3 months)</span></label>
+                <label class="check"><input type="radio" name="freq" value="Half-yearly" data-months="6"> <span data-i18n="plan.fH">Half-yearly (every 6 months)</span></label>
+                <label class="check"><input type="radio" name="freq" value="Yearly" data-months="12"> <span data-i18n="plan.fY">Yearly</span></label>
+              </div>
+              <p class="field__error" data-i18n="plan.errFreq">Please choose how you will pay.</p>
+            </fieldset>
+            <div class="field full" id="plan-amt-field">
+              <label for="plan-amt"><span data-i18n="plan.amt">Monthly seva contribution (₹)</span> <span class="req">*</span></label>
+              <input id="plan-amt" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="500">
+              <p class="field__hint" data-i18n="plan.amtHint">Minimum ₹500 per month. Numbers only.</p>
+              <p class="field__error" data-i18n="plan.errAmt">Please enter a number, minimum ₹500.</p>
+            </div>
+            <p class="full notice notice--info" id="plan-total" hidden></p>
+            <div class="full"><button type="submit" class="btn btn--block" data-i18n="plan.next">Continue to registration form</button></div>
+          </div>
+        </form>
+
+        <!-- Step 3: Google Form (responses go to the Samiti's linked Google Sheet) -->
+        <div id="reg" class="mt-2" hidden>
           <div class="gform mt-2">
             <iframe id="seva-gform" title="Seva Samiti registration form" loading="lazy" src="about:blank" data-src="https://docs.google.com/forms/d/e/1FAIpQLScCHWekrAeb97YitKpHxojbgT7mi2muznLiE99AbiCaRpiWag/viewform?embedded=true">Loading…</iframe>
           </div>
