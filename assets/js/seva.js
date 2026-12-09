@@ -47,7 +47,8 @@
     var m = Number(f.getAttribute("data-months"));
     totalEl.innerHTML = B.tr("plan.t" + f.value.charAt(0))
       .replace("{t}", "<strong>" + rupees(a * m) + "</strong>")
-      .replace("{a}", rupees(a));
+      .replace("{a}", rupees(a)) +
+      '<br><a href="contact.html#donate"><strong>' + B.esc(B.tr("plan.pay")) + "</strong></a>";
     totalEl.hidden = false;
   }
 
