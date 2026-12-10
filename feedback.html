@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Feedback | Brooklyn Sarveshwar Shivalay</title>
-  <meta name="description" content="Share your appreciation, suggestions or complaints with the Brooklyn Sarveshwar Samiti — you can stay anonymous.">
+  <meta name="description" content="Share your appreciation, suggestions or complaints with the Brooklyn Sarveshwar Samiti.">
   <meta name="theme-color" content="#7a0000">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/icon-192.png">
@@ -24,7 +24,7 @@
     <div class="container">
       <p class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> › <span data-i18n="nav.feedback">Feedback</span></p>
       <h1 data-i18n="fb.h1">Share Your Feedback</h1>
-      <p data-i18n="fb.lead">Your words help the Samiti care for the Shivalay better. Share appreciation, suggestions or concerns — you can stay anonymous.</p>
+      <p data-i18n="fb.lead">Your words help the Samiti care for the Shivalay better. Share appreciation, suggestions or concerns.</p>
     </div>
   </section>
 
@@ -59,13 +59,10 @@
             <p class="field__error" data-i18n="fb.errMsg">Please write a few words (at least 5 characters).</p>
           </div>
 
-          <div class="field full">
-            <label class="check" style="font-weight:500; color: var(--text);"><input type="checkbox" name="anonymous" id="fb-anon"> <span data-i18n="fb.anon">Send anonymously (your name and number will not be shared)</span></label>
-          </div>
-
           <div class="field" id="fb-name-wrap">
-            <label for="fb-name" data-i18n="fb.name">Name (optional)</label>
-            <input id="fb-name" name="name" maxlength="80" autocomplete="name">
+            <label for="fb-name"><span data-i18n="fb.name">Name</span> <span class="req">*</span></label>
+            <input id="fb-name" name="name" maxlength="80" autocomplete="name" required>
+            <p class="field__error" data-i18n="err.name">Please enter your full name.</p>
           </div>
           <div class="field" id="fb-mobile-wrap">
             <label for="fb-mobile" data-i18n="fb.mobile">Mobile number (optional, if you'd like the Samiti to call you back)</label>
